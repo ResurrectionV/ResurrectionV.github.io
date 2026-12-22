@@ -13,6 +13,29 @@ authors:
   - name: "Chenjia Li"
     url: "https://resurrectionv.github.io/"
 affiliation: "Rider Lab, Auburn University"
+use_carousel: true
+car_paragen:
+  - img: "/images/blog/paragen-bench/overview.png"
+    caption: "Overview of our proposed benchmark ParaGen-Bench."
+  - img: "/images/blog/paragen-bench/pipeline.png"
+    caption: "Overview of the construction pipeline and examples."
+  - img: "/images/blog/paragen-bench/statistics.png"
+    caption: "Statistics of checkpoints and prompts across seven task domains."
+    width: "72%"
+car_stage:
+  - img: "/images/blog/stage/scaling.png"
+    caption: "Scaling task-specific adapter banks. (a) Image classification: increasing the task-specific LoRA bank from 1K to 100K adapters per dataset&ndash;backbone pair improves the accuracy of generated adapters. (b) Text generation: scaling the task-specific adapter bank from 200 to 1K adapters per dataset similarly improves downstream task adaptation."
+  - img: "/images/blog/stage/pipeline.png"
+    caption: "Overview of the four-step pipeline for STAGE."
+  - img: "/images/blog/stage/bank-scaling.png"
+    caption: "Effect of scaling LoRA banks on generated-adapter performance. Left: image classification tasks. Right: 5 text datasets."
+car_analysis:
+  - img: "/images/blog/lora-generation/efficiency-task.png"
+    caption: "Task-level adaptation efficiency. (a) Total training FLOPs as the number of SNI tasks increases, normalized by the cost of training one task-specific LoRA per task with SFT. (b) Marginal FLOPs required to adapt to one new task after generator training."
+  - img: "/images/blog/lora-generation/density.png"
+    caption: "Effect of training-task density on generalization. Generators are trained on increasing numbers of tasks defined by combinations of eight DBpedia classes and evaluated on 20 unseen tasks."
+  - img: "/images/blog/lora-generation/condition.png"
+    caption: "Effect of conditioning inputs on unseen-task performance. Performance on 36 unseen SNI tasks under matched task descriptions, mismatched task descriptions, and random text."
 ---
 
 ## Can Model Parameters Be Generated?
@@ -33,10 +56,7 @@ Many parameter generation methods have been proposed, spanning diffusion-based, 
 
 To close this gap, we introduce <a href="/blog/paragen-bench/">ParaGen-Bench</a>, the first benchmark for neural network parameter generation. It comprises **44,000 trained checkpoints** across **41 architectures** and **29 datasets** in seven task domains, each paired with **50 paraphrased prompts** and structured metadata. This broad coverage enables direct comparison of different methods under the same target models and downstream evaluation.
 
-<figure class="post-fig">
-  <img src="/images/blog/paragen-bench/overview.png" alt="Overview of ParaGen-Bench">
-  <figcaption>Overview of our proposed benchmark ParaGen-Bench.</figcaption>
-</figure>
+{% include proj-carousel.html slides=page.car_paragen %}
 
 We evaluate ten representative methods and identify three main findings.
 
@@ -52,10 +72,7 @@ The benchmark shows that gaps remain between generated and trained LoRA adapters
 
 We introduce <a href="/blog/stage/">STAGE</a>, a conditional Flow Matching framework that generates LoRA adapters directly from support examples without gradient-based adapter fitting at deployment. For image classification, we construct up to **100,000 fitted adapters per dataset-backbone pair**, and compare bank sizes of 1K, 10K, and 100K.
 
-<figure class="post-fig">
-  <img src="/images/blog/stage/scaling.png" alt="Scaling task-specific adapter banks">
-  <figcaption>Scaling task-specific adapter banks. (a) Image classification: increasing the task-specific LoRA bank from 1K to 100K adapters per dataset&ndash;backbone pair improves the accuracy of generated adapters. (b) Text generation: scaling the task-specific adapter bank from 200 to 1K adapters per dataset similarly improves downstream task adaptation.</figcaption>
-</figure>
+{% include proj-carousel.html slides=page.car_stage %}
 
 At a fixed generation budget, support-selected accuracy increases from the 1K to the 100K bank in all six dataset-backbone settings. These findings suggest that fitted adapters can serve as reusable training data, and that larger banks improve generation quality at a fixed inference budget.
 
@@ -69,10 +86,7 @@ With a benchmark and a way to scale, we step back and ask what existing LoRA gen
 
 **What comes next.** Current LoRA generation methods show limited generalization to unseen tasks. Training on more diverse task combinations can improve generalization to unseen tasks. Task-condition following should be taken into consideration when we evaluate LoRA generation.
 
-<figure class="post-fig narrow">
-  <img src="/images/blog/lora-generation/density.png" alt="Effect of training-task density on generalization">
-  <figcaption>Effect of training-task density on generalization. Generators are trained on increasing numbers of tasks defined by combinations of eight DBpedia classes and evaluated on 20 unseen tasks.</figcaption>
-</figure>
+{% include proj-carousel.html slides=page.car_analysis %}
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/lora-generation/">Read more about the analysis</a></div>
 

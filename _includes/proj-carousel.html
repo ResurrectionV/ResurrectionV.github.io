@@ -1,0 +1,9 @@
+<div class="carousel results-carousel">
+  {% for c in include.slides %}<div class="box m-4">
+    <div class="content has-text-centered">
+      <img src="{{ c.img }}" alt="{{ c.caption | strip_html | escape }}" style="max-height: 400px; width: auto; max-width: {{ c.width | default: '100%' }};">
+      <p class="carousel-caption">{{ c.caption }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
