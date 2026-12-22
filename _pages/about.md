@@ -37,8 +37,8 @@ News
 {: #news}
 
 <ul class="news-list">
-  <li><span class="news-date">Dec 2026</span><span>Our video reasoning dataset paper (RVTBench) was published in <strong>Scientific Data</strong>.</span></li>
   <li><span class="news-date">Oct 2026</span><span><a href="https://arxiv.org/abs/2511.17481">Counterfactual World Models via Digital Twin-conditioned Video Diffusion</a> was accepted to the <strong>WACV 2027 Workshop (LVR)</strong>.</span></li>
+  <li><span class="news-date">Aug 2026</span><span>Our video reasoning dataset paper (RVTBench) was published in <strong>Scientific Data</strong>.</span></li>
   <li><span class="news-date">Jun 2026</span><span><a href="https://doi.org/10.1007/s11263-026-02903-2">Reasoning Segmentation for Images and Videos: A Survey</a> was published in <strong>IJCV</strong>.</span></li>
   <li><span class="news-date">Jun 2026</span><span><a href="https://arxiv.org/abs/2511.14100">Text-Driven Reasoning Video Editing via Reinforcement Learning on Digital Twin Representations</a> appeared in <strong>CVPR 2026 Findings</strong>.</span></li>
   <li><span class="news-date">Jan 2026</span><span>Started my Ph.D. at <strong>Auburn University</strong>, advised by Prof. Jiaqi Wang.</span></li>
