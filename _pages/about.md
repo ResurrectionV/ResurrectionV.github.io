@@ -64,12 +64,12 @@ Selected Work
 {: #selected}
 
 <div class="sel-row">
-  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/paragen-bench-overview.png" alt="ParaGen-Bench overview"></div>
+  <a class="sel-img" href="/blog/paragen-bench/"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/paragen-bench-overview.png" alt="ParaGen-Bench overview"></a>
   <div class="sel-text">
     <a class="pub-title" href="https://arxiv.org/abs/2612.31592">ParaGen-Bench: A Benchmark for Neural Network Parameter Generation</a><br>
     <span class="pub-meta"><strong>Chenjia Li</strong>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</span><br>
     <span class="pub-meta"><em>ICLR 2027</em></span><br>
-    <a class="sel-btn" href="https://arxiv.org/abs/2612.31592">Paper</a><a class="sel-btn" href="https://github.com/ResurrectionV/ParaGen-Bench">Code</a><a class="sel-btn" href="https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench">Data</a>
+    <a class="sel-btn" href="https://arxiv.org/abs/2612.31592">Paper</a><a class="sel-btn" href="https://github.com/ResurrectionV/ParaGen-Bench">Code</a><a class="sel-btn" href="https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench">Data</a><a class="sel-btn" href="/blog/paragen-bench/">Blog</a>
   </div>
 </div>
 

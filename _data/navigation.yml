@@ -17,3 +17,6 @@ main:
 
   - title: "Service"
     url: /#service
+
+  - title: "Blog"
+    url: /blog/
