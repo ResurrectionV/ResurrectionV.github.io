@@ -88,8 +88,6 @@ We identify three main findings across the benchmark from three perspectives.
   <figcaption>Parameter generation on LoRA adaptation and reinforcement learning. Math (GSM8K) and coding (HumanEval) report Pass@1 (%). Multimodal understanding (ScienceQA, MMMU) reports accuracy (%). RL reports mean episodic return.</figcaption>
 </figure>
 
-Cross-task generalization appears when the generation target has fewer parameters and the conditioning is dense.
-
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-cross-task.png" alt="Cross-task generalization">
   <figcaption>Cross-task generalization on CIFAR-10 Binary Pairs, Mini-ImageNet 10-way, and CIFAR-10 Binary Subset. Top-1 accuracy (%) averaged over 10 sampled weights and 3 random seeds.</figcaption>
