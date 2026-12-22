@@ -92,3 +92,15 @@ Experience
   <li><span class="exp-date">2023</span><span>Research Assistant, Art and AI Laboratory, Rutgers University. Diffusion and generative models. Advisor: Ahmed Elgammal.</span></li>
   <li><span class="exp-date">2022</span><span>Research Assistant, Rutgers University. Textual analysis and natural language processing. Advisor: Michael LuValle.</span></li>
 </ul>
+
+Service
+======
+{: #service}
+
+**Journal Reviewer**
+
+Pattern Recognition &middot; IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
+
+**Conference Reviewer**
+
+KDD 2026 &middot; AAAI 2026
