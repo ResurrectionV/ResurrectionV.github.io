@@ -134,24 +134,32 @@ We evaluate ten recent representative parameter generation baselines, along with
 - **Hypernetwork-based** methods generate weights in a single forward pass, including SANE (<a href="https://arxiv.org/abs/2406.09997">Sch&uuml;rholt et al., 2024</a>), HyperTransformer (<a href="https://arxiv.org/abs/2201.04182">Zhmoginov et al., 2022</a>), DnD (<a href="https://openreview.net/forum?id=fTkBZLxBzV">Liang et al., 2025</a>), and T2L (<a href="https://openreview.net/forum?id=zWskCdu3QA">Charakorn et al., 2025</a>).
 - **LLM-conditioned** methods use language-model representations as conditioning inputs, represented by NeuroGen (<a href="https://arxiv.org/abs/2505.12470">Wang et al., 2025a</a>).
 
+## Results on Image and Text Classification
+
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-classification.png" alt="Full parameter generation on image and text classification">
-  <figcaption>Full parameter generation on image and text classification. Top-1 accuracy (%), mean &plusmn; std over 5 training seeds and 10 generations per seed. T1: diffusion-based, T2: hypernetwork-based, T3: LLM-conditioned. n.s.: not scalable. &#10007;: structurally incompatible.</figcaption>
+  <figcaption>Full parameter generation on image and text classification. Top-1 accuracy (%), mean &plusmn; std over 5 training seeds and 10 generations per seed. T1: diffusion-based, T2: hypernetwork-based, T3: LLM-conditioned. n.s.: not scalable. &#10007;: structurally incompatible.<br><br><b>Existing methods show two consistent limitations: (1) performance gaps increase on larger target models, and (2) architectures with more diverse layer types are more difficult to generate.</b></figcaption>
 </figure>
+
+## Results on Image Segmentation
 
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-segmentation.png" alt="Parameter generation on image segmentation">
-  <figcaption>Parameter generation on image segmentation. Mean IoU (%), mean &plusmn; std over 5 training seeds and 10 generations per seed.</figcaption>
+  <figcaption>Parameter generation on image segmentation. Mean IoU (%), mean &plusmn; std over 5 training seeds and 10 generations per seed.<br><br><b>Small parameter errors can lead to large performance drops in image segmentation. At similar parameter scales, segmentation shows substantially larger gaps than classification.</b></figcaption>
 </figure>
+
+## Results on LoRA Adaptation and Reinforcement Learning
 
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-lora-rl.png" alt="Parameter generation on LoRA adaptation and reinforcement learning">
-  <figcaption>Parameter generation on LoRA adaptation and reinforcement learning. Math (GSM8K) and coding (HumanEval) report Pass@1 (%). Multimodal understanding (ScienceQA, MMMU) reports accuracy (%). RL reports mean episodic return.</figcaption>
+  <figcaption>Parameter generation on LoRA adaptation and reinforcement learning. Math (GSM8K) and coding (HumanEval) report Pass@1 (%). Multimodal understanding (ScienceQA, MMMU) reports accuracy (%). RL reports mean episodic return.<br><br><b>LoRA generation remains effective across reasoning and multimodal tasks, while reinforcement learning is substantially more sensitive to parameter generation errors.</b></figcaption>
 </figure>
+
+## Results on Cross-Task Generalization
 
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-cross-task.png" alt="Cross-task generalization">
-  <figcaption>Cross-task generalization on CIFAR-10 Binary Pairs, Mini-ImageNet 10-way, and CIFAR-10 Binary Subset. Top-1 accuracy (%) averaged over 10 sampled weights and 3 random seeds.</figcaption>
+  <figcaption>Cross-task generalization on CIFAR-10 Binary Pairs, Mini-ImageNet 10-way, and CIFAR-10 Binary Subset. Top-1 accuracy (%) averaged over 10 sampled weights and 3 random seeds.<br><br><b>Cross-task generalization appears when the generation target has fewer parameters and the conditioning is dense.</b></figcaption>
 </figure>
 
 ## Efficiency
