@@ -74,21 +74,22 @@ Selected Work
 </div>
 
 <div class="sel-row">
-  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/stage-pipeline.png" alt="STAGE four-step pipeline"></div>
+  <a class="sel-img" href="/blog/stage/"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/stage-pipeline.png" alt="STAGE four-step pipeline"></a>
   <div class="sel-text">
     <span class="pub-title">STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples</span><br>
     <span class="pub-meta">Md Sajid Ahmed*, <strong>Chenjia Li</strong>*, Jiaqi Wang, Ruiquan Huang</span><br>
-    <span class="pub-meta"><em>ICLR 2027</em> &middot; * Equal contribution</span>
+    <span class="pub-meta"><em>ICLR 2027</em> &middot; * Equal contribution</span><br>
+    <a class="sel-btn" href="/blog/stage/">Blog</a>
   </div>
 </div>
 
 <div class="sel-row">
-  <div class="sel-img"><span class="sel-badge">Under review</span><img src="/images/selected/lora-generation-density.png" alt="Effect of training-task density on generalization"></div>
+  <a class="sel-img" href="/blog/lora-generation/"><span class="sel-badge">Under review</span><img src="/images/selected/lora-generation-density.png" alt="Effect of training-task density on generalization"></a>
   <div class="sel-text">
     <a class="pub-title" href="https://arxiv.org/abs/2612.32552">LoRA Parameter Generation: What Works and What Comes Next</a><br>
     <span class="pub-meta"><strong>Chenjia Li</strong>, Zhou Yu, Yusen Zhang, Jiaqi Wang</span><br>
     <span class="pub-meta"><em>Under review</em></span><br>
-    <a class="sel-btn" href="https://arxiv.org/abs/2612.32552">Paper</a><a class="sel-btn" href="https://github.com/ResurrectionV/LoRAGenAnalysis">Code</a>
+    <a class="sel-btn" href="https://arxiv.org/abs/2612.32552">Paper</a><a class="sel-btn" href="https://github.com/ResurrectionV/LoRAGenAnalysis">Code</a><a class="sel-btn" href="/blog/lora-generation/">Blog</a>
   </div>
 </div>
 
