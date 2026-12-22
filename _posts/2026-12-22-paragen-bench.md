@@ -12,15 +12,29 @@ subtitle: "A Benchmark for Neural Network Parameter Generation"
 nav_title: "ParaGen-Bench"
 authors:
   - name: "Chenjia Li"
+    aff: 1
     url: "https://resurrectionv.github.io/"
   - name: "Ruiquan Huang"
+    aff: 2
     url: "https://ruiquan5514.github.io/"
   - name: "Yusen Zhang"
+    aff: 3
     url: "https://yuszh.com/"
   - name: "Xi Li"
+    aff: 4
     url: "https://lixi1994.github.io/"
   - name: "Jiaqi Wang"
+    aff: 1
+    mark: "✉"
     url: "https://jackqqwang.github.io/"
+affiliations:
+  - "Auburn University"
+  - "University of Kentucky"
+  - "Columbia University"
+  - "University of Alabama at Birmingham"
+aff_colors: ["", "#6fbf73", "#ed4b82", "#ffac33", "#4a90d9"]
+author_note: "✉ Corresponding author"
+venue_highlight: true
 venue: "ICLR 2027"
 links:
   - label: "arXiv"

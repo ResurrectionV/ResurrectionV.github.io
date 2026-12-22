@@ -12,12 +12,23 @@ subtitle: "What Works and What Comes Next"
 nav_title: "LoRA Parameter Generation"
 authors:
   - name: "Chenjia Li"
+    aff: 1
     url: "https://resurrectionv.github.io/"
   - name: "Zhou Yu"
+    aff: 2
   - name: "Yusen Zhang"
+    aff: 2
+    mark: "✉"
     url: "https://yuszh.com/"
   - name: "Jiaqi Wang"
+    aff: 1
+    mark: "✉"
     url: "https://jackqqwang.github.io/"
+affiliations:
+  - "Auburn University"
+  - "Columbia University"
+aff_colors: ["", "#6fbf73", "#ed4b82"]
+author_note: "✉ Corresponding authors"
 venue: "Under review"
 links:
   - label: "arXiv"
