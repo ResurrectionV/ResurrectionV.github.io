@@ -97,6 +97,10 @@ Service
 ======
 {: #service}
 
-**Journal Reviewer:** Pattern Recognition &middot; TPAMI
+**Journal Reviewer**
 
-**Conference Reviewer:** KDD 2026 &middot; AAAI 2026
+Pattern Recognition &middot; TPAMI
+
+**Conference Reviewer**
+
+KDD 2026 &middot; AAAI 2026
