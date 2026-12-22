@@ -2,13 +2,13 @@
 columns: ["Image Classification", "Text Classification", "Image Segmentation", "LoRA Adaptation", "Reinforcement Learning"]
 reference: { name: "Trained Model", scores: ["70.37", "67.85", "69.79", "59.10", "75.33"] }
 methods:
-  - { name: "P-Diff",   type: "Diffusion",       scores: ["30.90", "41.63", "35.66", "41.34", "-168.96"] }
-  - { name: "RPG",      type: "Diffusion",       scores: ["62.33", "65.57", "45.87", "56.90", "-82.65"] }
-  - { name: "D2NWG",    type: "Diffusion",       scores: ["30.69", "42.48", "30.53", "41.84", "-17.16"] }
-  - { name: "TINA",     type: "Diffusion",       scores: ["31.41", "45.91", "35.94", "53.84", "-371.59"] }
-  - { name: "LoRAGen",  type: "Diffusion",       scores: [null, null, null, "58.15", null] }
-  - { name: "SANE",     type: "Hypernetwork",    scores: ["24.92", "47.38", "34.41", "55.63", "-115.09"] }
-  - { name: "DnD",      type: "Hypernetwork",    scores: [null, null, null, "56.43", null] }
-  - { name: "T2L",      type: "Hypernetwork",    scores: [null, null, null, "55.01", null] }
-  - { name: "NeuroGen", type: "LLM-conditioned", scores: ["20.00", "35.56", "36.77", "57.36", "36.90"] }
-  - { name: "LPG (ours)", type: "LLM-conditioned", scores: ["42.71", "49.38", "42.93", "51.75", "-100.27"] }
+  - { name: "P-Diff",   type: "Diffusion", cond: "Unconditional",       scores: ["30.90", "41.63", "35.66", "41.34", "-168.96"] }
+  - { name: "RPG",      type: "Diffusion", cond: "Unconditional",       scores: ["62.33", "65.57", "45.87", "56.90", "-82.65"] }
+  - { name: "D2NWG",    type: "Diffusion", cond: "Conditional",       scores: ["30.69", "42.48", "30.53", "41.84", "-17.16"] }
+  - { name: "TINA",     type: "Diffusion", cond: "Conditional",       scores: ["31.41", "45.91", "35.94", "53.84", "-371.59"] }
+  - { name: "LoRAGen",  type: "Diffusion", cond: "Conditional",       scores: [null, null, null, "58.15", null] }
+  - { name: "SANE",     type: "Hypernetwork", cond: "Unconditional",    scores: ["24.92", "47.38", "34.41", "55.63", "-115.09"] }
+  - { name: "DnD",      type: "Hypernetwork", cond: "Conditional",    scores: [null, null, null, "56.43", null] }
+  - { name: "T2L",      type: "Hypernetwork", cond: "Conditional",    scores: [null, null, null, "55.01", null] }
+  - { name: "NeuroGen", type: "LLM-conditioned", cond: "Conditional", scores: ["20.00", "35.56", "36.77", "57.36", "36.90"] }
+  - { name: "LPG (ours)", type: "LLM-conditioned", cond: "Conditional", scores: ["42.71", "49.38", "42.93", "51.75", "-100.27"] }

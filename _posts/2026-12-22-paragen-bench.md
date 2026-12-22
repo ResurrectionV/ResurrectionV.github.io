@@ -72,11 +72,11 @@ Average performance of each method in each task domain. Click a column header to
 <div class="lb-wrap">
 <table class="lb-table" id="paragen-lb">
   <thead>
-    <tr><th data-type="text">Method</th><th data-type="text">Type</th>{% for c in lb.columns %}<th data-type="num">{{ c }}</th>{% endfor %}</tr>
-    <tr class="lb-ref"><td>{{ lb.reference.name }}</td><td>&ndash;</td>{% for v in lb.reference.scores %}<td>{{ v }}</td>{% endfor %}</tr>
+    <tr><th data-type="text">Method</th><th data-type="text">Type</th><th data-type="text">Condition</th>{% for c in lb.columns %}<th data-type="num">{{ c }}</th>{% endfor %}</tr>
+    <tr class="lb-ref"><td>{{ lb.reference.name }}</td><td>&ndash;</td><td>&ndash;</td>{% for v in lb.reference.scores %}<td>{{ v }}</td>{% endfor %}</tr>
   </thead>
   <tbody>
-    {% for m in lb.methods %}<tr><td class="lb-name">{{ m.name }}</td><td><span class="lb-type lb-{{ m.type | slugify }}">{{ m.type }}</span></td>{% for v in m.scores %}{% if v == nil %}<td data-v="">&ndash;</td>{% else %}<td data-v="{{ v }}">{{ v }}</td>{% endif %}{% endfor %}</tr>
+    {% for m in lb.methods %}<tr><td class="lb-name">{{ m.name }}</td><td><span class="lb-type lb-{{ m.type | slugify }}">{{ m.type }}</span></td><td>{{ m.cond }}</td>{% for v in m.scores %}{% if v == nil %}<td data-v="">&ndash;</td>{% else %}<td data-v="{{ v }}">{{ v }}</td>{% endif %}{% endfor %}</tr>
     {% endfor %}
   </tbody>
 </table>
@@ -85,7 +85,7 @@ Average performance of each method in each task domain. Click a column header to
 <script>
 (function () {
   var t = document.getElementById('paragen-lb'), body = t.tBodies[0], heads = t.tHead.rows[0].cells;
-  for (var c = 2; c < heads.length; c++) { var best = -Infinity, cell = null; Array.prototype.forEach.call(body.rows, function (r) { var v = r.cells[c].getAttribute('data-v'); if (v !== '' && +v > best) { best = +v; cell = r.cells[c]; } }); if (cell) cell.classList.add('lb-best'); }
+  for (var c = 3; c < heads.length; c++) { var best = -Infinity, cell = null; Array.prototype.forEach.call(body.rows, function (r) { var v = r.cells[c].getAttribute('data-v'); if (v !== '' && +v > best) { best = +v; cell = r.cells[c]; } }); if (cell) cell.classList.add('lb-best'); }
   Array.prototype.forEach.call(heads, function (h, c) {
     h.addEventListener('click', function () {
       var num = h.getAttribute('data-type') === 'num', dir = h.classList.contains('lb-desc') ? 1 : -1; if (!num && !h.classList.contains('lb-asc')) dir = 1;
