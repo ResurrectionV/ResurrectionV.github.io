@@ -15,6 +15,7 @@ redirect_from:
   .about-text a { color: #1f6fd0; text-decoration: none; }
   .about-text a:hover { text-decoration: underline; }
   html[data-theme="dark"] .about-text a { color: #6db3ff; }
+  .pub-group { font-size: 1.05em; margin: 1.2em 0 0.7em 0; border-bottom: none; }
   .pub { margin: 0 0 1.1em 0; line-height: 1.45; }
   .pub-title { font-weight: bold; }
   .pub-meta { font-size: 0.9em; opacity: 0.85; }
@@ -36,6 +37,11 @@ News
 {: #news}
 
 <ul class="news-list">
+  <li><span class="news-date">Dec 2026</span><span>Our video reasoning dataset paper (RVTBench) was published in <strong>Scientific Data</strong>.</span></li>
+  <li><span class="news-date">Oct 2026</span><span><a href="https://arxiv.org/abs/2511.17481">Counterfactual World Models via Digital Twin-conditioned Video Diffusion</a> was accepted to the <strong>WACV 2027 Workshop (LVR)</strong>.</span></li>
+  <li><span class="news-date">Jun 2026</span><span><a href="https://doi.org/10.1007/s11263-026-02903-2">Reasoning Segmentation for Images and Videos: A Survey</a> was published in <strong>IJCV</strong>.</span></li>
+  <li><span class="news-date">Jun 2026</span><span><a href="https://arxiv.org/abs/2511.14100">Text-Driven Reasoning Video Editing via Reinforcement Learning on Digital Twin Representations</a> appeared in <strong>CVPR 2026 Findings</strong>.</span></li>
+  <li><span class="news-date">Jan 2026</span><span>Started my Ph.D. at <strong>Auburn University</strong>, advised by Prof. Jiaqi Wang.</span></li>
   <li><span class="news-date">Jul 2025</span><span>Our paper <a href="https://arxiv.org/abs/2503.21056">Online Reasoning Video Segmentation with Just-in-Time Digital Twins</a> was selected for an <strong>oral presentation at ICCV 2025</strong>.</span></li>
   <li><span class="news-date">Jul 2025</span><span><a href="https://arxiv.org/abs/2507.16718">Temporally-Constrained Video Reasoning Segmentation and Automated Benchmark Construction</a> was accepted to <strong>MedAGI 2025</strong> as an oral.</span></li>
   <li><span class="news-date">Jun 2025</span><span><a href="https://arxiv.org/abs/2503.21056">Online Reasoning Video Segmentation with Just-in-Time Digital Twins</a> was accepted to <strong>ICCV 2025</strong>.</span></li>
@@ -50,12 +56,20 @@ Publications
 {% if site.author.googlescholar %}A full list is on my [Google Scholar profile]({{ site.author.googlescholar }}).{% endif %}
 
 {% assign publications = site.publications | sort: "date" | reverse %}
-{% for publication in publications %}
+{% assign groups = "preprints|Preprints,conferences|Conference Papers,journals|Journal Articles" | split: "," %}
+{% for group in groups %}
+{% assign parts = group | split: "|" %}
+{% assign members = publications | where: "category", parts[0] %}
+{% if members.size > 0 %}
+<h2 class="pub-group">{{ parts[1] }}</h2>
+{% for publication in members %}
 <div class="pub">
   <a class="pub-title" href="{{ publication.paperurl }}">{{ publication.title }}</a><br>
   <span class="pub-meta">{{ publication.authors }}</span><br>
-  <span class="pub-meta"><em>{{ publication.venue_short }}</em> &middot; <a href="{{ publication.paperurl }}">Paper</a> &middot; <a href="{{ publication.bibtexurl }}">BibTeX</a></span>
+  <span class="pub-meta"><em>{{ publication.venue_short }}</em> &middot; <a href="{{ publication.paperurl }}">Paper</a>{% if publication.arxivurl != publication.paperurl %} &middot; <a href="{{ publication.arxivurl }}">arXiv</a>{% endif %} &middot; <a href="{{ publication.bibtexurl }}">BibTeX</a></span>
 </div>
+{% endfor %}
+{% endif %}
 {% endfor %}
 
 Experience

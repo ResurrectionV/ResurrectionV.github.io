@@ -1,14 +1,11 @@
 ---
 title: "Reasoning Segmentation for Images and Videos: A Survey"
 collection: publications
-category: manuscripts
-permalink: /publication/rsiv
-excerpt: 'Reasoning Segmentation (RS) segments objects from natural-language queries that require reasoning and knowledge, moving beyond fixed categories or explicit prompts. This survey synthesizes 26 methods, evaluation metrics, and 29 datasets/benchmarks, reviews applications across domains, and outlines current gaps and future research directions.'
-date: 2025-05-24
-venue: 'Submitted to IJCV'
-paperurl: 'https://arxiv.org/abs/2505.18816'
-bibtexurl: 'https://arxiv.org/bibtex/2505.18816'
-citation: 'Yiqing Shen, <u><strong>Chenjia Li</strong></u>, et al. (2025). "Reasoning Segmentation for Images and Videos: A Survey." arXiv preprint arXiv:2505.18816.'
-authors: 'Yiqing Shen, <strong>Chenjia Li</strong>, et al.'
-venue_short: "arXiv preprint, 2025"
+category: journals
+date: 2026-06-17
+authors: 'Yiqing Shen, <strong>Chenjia Li</strong>, Fei Xiong, Jeong-O Jeong, Tianpeng Wang, Michael Latman, Mathias Unberath'
+venue_short: "International Journal of Computer Vision (IJCV), 2026"
+paperurl: "https://doi.org/10.1007/s11263-026-02903-2"
+arxivurl: "https://arxiv.org/abs/2505.18816"
+bibtexurl: "https://arxiv.org/bibtex/2505.18816"
 ---
