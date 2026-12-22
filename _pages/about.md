@@ -25,11 +25,7 @@ About
 ======
 {: #about}
 
-I am a PhD student in Computer Science at Auburn University, advised by Dr. [Jiaqi Wang](https://jackqqwang.github.io/index.html#publications).
-
-My research is on multimodal AI: visual reasoning with large language models and vision foundation models, including image and video reasoning segmentation, benchmarks, and agent-based frameworks. My work has been published at ICCV (oral), MICCAI, and MedAGI (oral).
-
-Before Auburn, I completed my M.S. in Computer Science at Johns Hopkins University, where I worked in the ARCADE Lab with Prof. Mathias Unberath.
+Hi, I am Chenjia Li, a Ph.D. student in Computer Science at Auburn University, working under the guidance of Prof. [Jiaqi Wang](https://jackqqwang.github.io/index.html#publications) on parameter generation and weight space learning. I hold a Master's degree in Computer Science from Johns Hopkins University, where I worked with Prof. Mathias Unberath and Yiqing Shen on multimodal visual reasoning over digital twin representations. Previously, I earned a Bachelor's degree from Rutgers University–New Brunswick with a triple major in Computer Science, Mathematics, and Statistics.
 
 News
 ======
@@ -67,15 +63,14 @@ Experience
 <ul class="exp-list">
   <li><span class="exp-date">2026 &ndash; present</span><span>Ph.D. in Computer Science and Software Engineering, Auburn University (expected 2029)</span></li>
   <li><span class="exp-date">2025</span><span>M.S.E. in Computer Science, Johns Hopkins University</span></li>
-  <li><span class="exp-date">2024</span><span>M.S. in Computing &amp; Data Science, Boston University</span></li>
-  <li><span class="exp-date">2023</span><span>B.S. in Computer Science, Rutgers University</span></li>
+  <li><span class="exp-date">2023</span><span>B.S. in Computer Science, Mathematics, and Statistics, Rutgers University&ndash;New Brunswick</span></li>
 </ul>
 
 **Research**
 
 <ul class="exp-list">
-  <li><span class="exp-date">2026 &ndash; present</span><span>PhD Student, Auburn University. Advisor: Jiaqi Wang.</span></li>
-  <li><span class="exp-date">2024 &ndash; 2025</span><span>Graduate Researcher, ARCADE Lab, Johns Hopkins University. Reasoning segmentation, video editing and retrieval with multimodal LLMs. Advisor: Mathias Unberath; mentor: Yiqing Shen.</span></li>
+  <li><span class="exp-date">2026 &ndash; present</span><span>PhD Student, Auburn University. Parameter generation and weight space learning. Advisor: Jiaqi Wang.</span></li>
+  <li><span class="exp-date">2024 &ndash; 2025</span><span>Graduate Researcher, ARCADE Lab, Johns Hopkins University. Visual reasoning over digital twin representations: reasoning segmentation, video editing and retrieval. Advisor: Mathias Unberath; mentor: Yiqing Shen.</span></li>
   <li><span class="exp-date">2023</span><span>Research Assistant, Art and AI Laboratory, Rutgers University. Diffusion and generative models. Advisor: Ahmed Elgammal.</span></li>
   <li><span class="exp-date">2022</span><span>Research Assistant, Rutgers University. Textual analysis and natural language processing. Advisor: Michael LuValle.</span></li>
 </ul>
