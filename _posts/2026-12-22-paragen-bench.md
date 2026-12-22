@@ -46,6 +46,14 @@ links:
   - label: "Dataset"
     url: "https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench"
     emoji: "🤗"
+carousel:
+  - img: "/images/blog/paragen-bench/overview.png"
+    caption: "Overview of our proposed benchmark ParaGen-Bench."
+  - img: "/images/blog/paragen-bench/pipeline.png"
+    caption: "Overview of the construction pipeline and examples."
+  - img: "/images/blog/paragen-bench/statistics.png"
+    caption: "Statistics of checkpoints and prompts across seven task domains."
+    width: "72%"
 ---
 
 ## Abstract

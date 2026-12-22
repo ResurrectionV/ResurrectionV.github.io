@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/assets/project/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  {% if page.carousel %}<link rel="stylesheet" href="/assets/project/bulma-carousel.min.css">{% endif %}
   <link rel="stylesheet" href="/assets/project/project.css">
 </head>
 <body>
@@ -74,6 +75,22 @@
   </div>
 </section>
 
+{% if page.carousel %}
+<section class="section" style="padding-top: 0; padding-bottom: 1rem;">
+  <div class="container is-max-desktop">
+    <div id="results-carousel" class="carousel results-carousel">
+      {% for c in page.carousel %}<div class="box m-4">
+        <div class="content has-text-centered">
+          <img src="{{ c.img }}" alt="{{ c.alt | default: c.caption | strip_html | escape }}" style="max-height: 400px; width: auto; max-width: {{ c.width | default: '100%' }};">
+          <p class="carousel-caption">{{ c.caption }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="section" style="padding-top: 1rem;">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
@@ -99,5 +116,8 @@
   </div>
 </footer>
 
+{% if page.carousel %}<script src="/assets/project/bulma-carousel.min.js"></script>
+<script>bulmaCarousel.attach('.carousel', { slidesToScroll: 1, slidesToShow: 1, loop: true, infinite: true, autoplay: false });</script>
+{% endif %}
 </body>
 </html>
