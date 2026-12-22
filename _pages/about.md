@@ -76,10 +76,10 @@ Selected Work
 <div class="sel-row">
   <a class="sel-img" href="/blog/stage/"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/stage-pipeline.png" alt="STAGE four-step pipeline"></a>
   <div class="sel-text">
-    <span class="pub-title">STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples</span><br>
+    <a class="pub-title" href="https://arxiv.org/abs/2612.32024">STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples</a><br>
     <span class="pub-meta">Md Sajid Ahmed*, <strong>Chenjia Li</strong>*, Jiaqi Wang, Ruiquan Huang</span><br>
     <span class="pub-meta"><em>ICLR 2027</em> &middot; * Equal contribution</span><br>
-    <a class="sel-btn" href="/blog/stage/">Blog</a>
+    <a class="sel-btn" href="https://arxiv.org/abs/2612.32024">Paper</a><a class="sel-btn" href="/blog/stage/">Blog</a>
   </div>
 </div>
 

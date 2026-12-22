@@ -5,5 +5,8 @@ category: conferences
 date: 2027-04-01
 authors: 'Md Sajid Ahmed*, <strong>Chenjia Li</strong>*, Jiaqi Wang, Ruiquan Huang'
 venue_short: "ICLR 2027"
+paperurl: "https://arxiv.org/abs/2612.32024"
+arxivurl: "https://arxiv.org/abs/2612.32024"
+bibtexurl: "https://arxiv.org/bibtex/2612.32024"
 note: "* Equal contribution"
 ---
