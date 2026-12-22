@@ -66,7 +66,7 @@ We conduct a comprehensive evaluation of ten representative methods spanning thr
 
 ## Leaderboard
 
-Average performance of each method in each task domain. Click a column header to sort.
+Image and text classification: Top-1 accuracy (%). Image segmentation: mean IoU (%). LoRA adaptation: Pass@1 or accuracy (%). Reinforcement learning: mean episodic return. Each value is the average over the settings of the domain. Bold marks the best result among generation methods. &ndash;: the method does not apply to the domain.
 
 {% assign lb = site.data.paragen_leaderboard %}
 <div class="lb-wrap">
@@ -81,7 +81,6 @@ Average performance of each method in each task domain. Click a column header to
   </tbody>
 </table>
 </div>
-<p class="lb-note">Image and text classification: Top-1 accuracy (%). Image segmentation: mean IoU (%). LoRA adaptation: Pass@1 or accuracy (%). Reinforcement learning: mean episodic return. Each value is the average over the settings of the domain. Bold marks the best result among generation methods. &ndash;: the method does not apply to the domain.</p>
 <script>
 (function () {
   var t = document.getElementById('paragen-lb'), body = t.tBodies[0], heads = t.tHead.rows[0].cells;
