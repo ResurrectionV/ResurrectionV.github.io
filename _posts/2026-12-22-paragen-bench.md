@@ -59,28 +59,28 @@ We evaluate ten recent representative parameter generation baselines, along with
 
 ## Findings
 
-**Target model size.** Performance gaps increase as target models grow larger, and architectures with mixed layer types show even larger gaps, with several examined methods reaching near-random performance. On targets below 0.3M parameters, most methods generate usable weights close to the trained models. At MobileNetV3 with 4.2M parameters, P-Diff, D2NWG, TINA, SANE, and NeuroGen collapse to near-random accuracy. On the TinyImageNet targets with 11M to 28M parameters, RPG is the only method that produces usable weights, and a large gap to the trained models remains.
+We identify three main findings across the benchmark from three perspectives.
+
+- **Task perspective.** Compared with image classification, text classification, and LoRA adaptation, the evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection.
+- **Training perspective.** Better training objectives improve LoRA generation: reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately, while direct optimization of the downstream task loss provides another effective training objective.
+- **Target model size perspective.** Performance gaps increase as target models grow larger, and architectures with mixed layer types show even larger gaps, with several examined methods reaching near-random performance.
 
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-classification.png" alt="Full parameter generation on image and text classification">
   <figcaption>Full parameter generation on image and text classification. Top-1 accuracy (%), mean &plusmn; std over 5 training seeds and 10 generations per seed. T1: diffusion-based, T2: hypernetwork-based, T3: LLM-conditioned. n.s.: not scalable. &#10007;: structurally incompatible.</figcaption>
 </figure>
 
-**Task.** Compared with image classification, text classification, and LoRA adaptation, the evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection. On VOC2012, every method except RPG collapses on SegFormer and FCN, and all methods fail on DeepLabV3. Generated PPO policies remain close to the trained baselines, whereas DQN shows much larger performance gaps and all methods fail to match the trained policies.
-
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-segmentation.png" alt="Parameter generation on image segmentation">
   <figcaption>Parameter generation on image segmentation. Mean IoU (%), mean &plusmn; std over 5 training seeds and 10 generations per seed.</figcaption>
 </figure>
-
-**Training objective.** Better training objectives improve LoRA generation. Reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately, while direct optimization of the downstream task loss provides another effective training objective. T2L reaches 57.83% on GSM8K with Llama against 59.07% trained, and LoRAGen reaches 78.27% on GSM8K with Qwen3 against 77.98% trained.
 
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-lora-rl.png" alt="Parameter generation on LoRA adaptation and reinforcement learning">
   <figcaption>Parameter generation on LoRA adaptation and reinforcement learning. Math (GSM8K) and coding (HumanEval) report Pass@1 (%). Multimodal understanding (ScienceQA, MMMU) reports accuracy (%). RL reports mean episodic return.</figcaption>
 </figure>
 
-**Cross-task generalization.** RPG, TINA, and LPG perform well on both seen and unseen tasks on CIFAR-10 Binary Subset. In contrast, on both seen and unseen tasks, most methods perform close to the chance level of 50% on CIFAR-10 Binary Pairs and 10% on Mini-ImageNet 10-way. These results suggest that parameter generation methods generalize across tasks only when the generation target has fewer parameters and the conditioning is dense.
+Cross-task generalization appears when the generation target has fewer parameters and the conditioning is dense.
 
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-cross-task.png" alt="Cross-task generalization">
@@ -94,7 +94,7 @@ We evaluate ten recent representative parameter generation baselines, along with
   <figcaption>Efficiency comparison on Qwen3-1.7B LoRA adaptation.</figcaption>
 </figure>
 
-Diffusion-based methods remain competitive in accuracy but cost far more compute per generation. TINA reaches the highest compute at 80.7K GFLOPs and the lowest throughput at 0.04 gen/s. In contrast, hypernetwork-based and LLM-conditioned methods avoid iterative denoising entirely and produce weights in a single forward pass.
+Diffusion-based methods remain competitive in accuracy but cost far more compute per generation. In contrast, hypernetwork-based and LLM-conditioned methods avoid iterative denoising entirely and produce weights in a single forward pass.
 
 ## Proposed Baseline: LPG
 
@@ -105,7 +105,7 @@ We propose LLM-instructed parameter generation (LPG), a simple yet effective two
   <figcaption>Ablation study of our proposed LPG.</figcaption>
 </figure>
 
-Removing per-layer tokenization causes the largest drops, with MobileNetV3 on CIFAR-10 falling from 93.24% to 10.00%, confirming that preserving layer structure is critical for architectures with heterogeneous layers.
+Each component plays an effective role across target models, and all three are necessary for LPG on the parameter generation tasks.
 
 ## Limitations and Future Directions
 
