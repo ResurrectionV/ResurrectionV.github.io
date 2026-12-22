@@ -37,7 +37,7 @@ News
 {: #news}
 
 <ul class="news-list">
-  <li><span class="news-date">Dec 2026</span><span>Two papers were accepted to <strong>ICLR 2027</strong>: ParaGen-Bench: A Benchmark for Neural Network Parameter Generation, and STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples.</span></li>
+  <li><span class="news-date">Dec 2026</span><span>Two papers were accepted to <strong>ICLR 2027</strong>. 🎆</span></li>
   <li><span class="news-date">Oct 2026</span><span><a href="https://arxiv.org/abs/2511.17481">Counterfactual World Models via Digital Twin-conditioned Video Diffusion</a> was accepted to the <strong>WACV 2027 Workshop (LVR)</strong>.</span></li>
   <li><span class="news-date">Aug 2026</span><span>Our video reasoning dataset paper (RVTBench) was published in <strong>Scientific Data</strong>.</span></li>
   <li><span class="news-date">Jun 2026</span><span><a href="https://doi.org/10.1007/s11263-026-02903-2">Reasoning Segmentation for Images and Videos: A Survey</a> was published in <strong>IJCV</strong>.</span></li>
