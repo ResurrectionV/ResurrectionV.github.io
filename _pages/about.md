@@ -12,6 +12,9 @@ redirect_from:
 
 <style>
   .page__content h1[id] { scroll-margin-top: 5em; }
+  .about-text a { color: #1f6fd0; text-decoration: none; }
+  .about-text a:hover { text-decoration: underline; }
+  html[data-theme="dark"] .about-text a { color: #6db3ff; }
   .pub { margin: 0 0 1.1em 0; line-height: 1.45; }
   .pub-title { font-weight: bold; }
   .pub-meta { font-size: 0.9em; opacity: 0.85; }
@@ -25,7 +28,8 @@ About
 ======
 {: #about}
 
-Hi, I am Chenjia Li, a Ph.D. student in Computer Science at Auburn University, working under the guidance of Prof. [Jiaqi Wang](https://jackqqwang.github.io/index.html#publications) on parameter generation and weight space learning. I hold a Master's degree in Computer Science from Johns Hopkins University, where I worked with Prof. Mathias Unberath and Yiqing Shen on multimodal visual reasoning over digital twin representations. Previously, I earned a Bachelor's degree from Rutgers University–New Brunswick with a triple major in Computer Science, Mathematics, and Statistics.
+Hi, I am Chenjia Li, a Ph.D. student in [Computer Science and Software Engineering](https://eng.auburn.edu/csse/) at [Auburn University](https://www.auburn.edu/), working under the guidance of Prof. [Jiaqi Wang](https://jackqqwang.github.io/index.html#publications) on parameter generation and weight space learning. I hold a [Master's degree in Computer Science](https://www.cs.jhu.edu/academic-programs/graduate-studies/masters-computer-science/) from [Johns Hopkins University](https://www.jhu.edu/), where I worked with Prof. [Mathias Unberath](https://mathiasunberath.github.io/) and [Yiqing Shen](https://yiqingshen.com/) on multimodal visual reasoning over digital twin representations. Previously, I earned a Bachelor's degree from [Rutgers University–New Brunswick](https://newbrunswick.rutgers.edu/) with a triple major in Computer Science, Mathematics, and Statistics.
+{: .about-text}
 
 News
 ======
