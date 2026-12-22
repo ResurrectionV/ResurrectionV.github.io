@@ -74,7 +74,7 @@ Selected Work
 </div>
 
 <div class="sel-row">
-  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/stage.png" alt="STAGE: scaling task-specific adapter banks"></div>
+  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/stage.png" alt="STAGE four-step pipeline"></div>
   <div class="sel-text">
     <span class="pub-title">STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples</span><br>
     <span class="pub-meta">Md Sajid Ahmed*, <strong>Chenjia Li</strong>*, Jiaqi Wang, Ruiquan Huang</span><br>
