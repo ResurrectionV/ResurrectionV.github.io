@@ -99,7 +99,7 @@ Service
 
 **Journal Reviewer**
 
-Pattern Recognition &middot; IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)
+Pattern Recognition &middot; TPAMI
 
 **Conference Reviewer**
 
