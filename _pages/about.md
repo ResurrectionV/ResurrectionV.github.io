@@ -23,6 +23,7 @@ redirect_from:
   .news-list li, .exp-list li { display: flex; margin-bottom: 0.5em; }
   .news-date, .exp-date { flex: 0 0 7.5em; font-size: 0.9em; opacity: 0.75; }
   .news-list li > span + span, .exp-list li > span + span { flex: 1; }
+  .news-list { max-height: 300px; overflow-y: scroll; padding-right: 0.5em; }
 </style>
 
 About
