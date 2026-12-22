@@ -53,8 +53,6 @@ Publications
 ======
 {: #publications}
 
-{% if site.author.googlescholar %}A full list is on my [Google Scholar profile]({{ site.author.googlescholar }}).{% endif %}
-
 {% assign publications = site.publications | sort: "date" | reverse %}
 {% assign groups = "preprints|Preprints,conferences|Conference Papers,journals|Journal Articles" | split: "," %}
 {% for group in groups %}
