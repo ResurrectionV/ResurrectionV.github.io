@@ -15,6 +15,7 @@ authors:
     url: "https://resurrectionv.github.io/"
   - name: "Zhou Yu"
   - name: "Yusen Zhang"
+    url: "https://yuszh.com/"
   - name: "Jiaqi Wang"
     url: "https://jackqqwang.github.io/"
 venue: "Under review"
