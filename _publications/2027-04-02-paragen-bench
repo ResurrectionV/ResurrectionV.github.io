@@ -1,0 +1,10 @@
+---
+title: "ParaGen-Bench: A Benchmark for Neural Network Parameter Generation"
+collection: publications
+category: conferences
+date: 2027-04-02
+authors: '<strong>Chenjia Li</strong>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang'
+venue_short: "ICLR 2027"
+codeurl: "https://github.com/ResurrectionV/ParaGen-Bench"
+dataurl: "https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench"
+---

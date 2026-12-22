@@ -12,9 +12,9 @@ redirect_from:
 
 <style>
   .page__content h1[id] { scroll-margin-top: 5em; }
-  .about-text a { color: #1f6fd0; text-decoration: none; }
-  .about-text a:hover { text-decoration: underline; }
-  html[data-theme="dark"] .about-text a { color: #6db3ff; }
+  .about-text a, a.blue { color: #1f6fd0; text-decoration: none; }
+  .about-text a:hover, a.blue:hover { text-decoration: underline; }
+  html[data-theme="dark"] .about-text a, html[data-theme="dark"] a.blue { color: #6db3ff; }
   .pub-group { font-size: 1.05em; margin: 1.2em 0 0.7em 0; border-bottom: none; }
   .pub { margin: 0 0 1.1em 0; line-height: 1.45; }
   .pub-title { font-weight: bold; }
@@ -37,6 +37,7 @@ News
 {: #news}
 
 <ul class="news-list">
+  <li><span class="news-date">Dec 2026</span><span>Two papers were accepted to <strong>ICLR 2027</strong>: ParaGen-Bench: A Benchmark for Neural Network Parameter Generation, and STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples.</span></li>
   <li><span class="news-date">Oct 2026</span><span><a href="https://arxiv.org/abs/2511.17481">Counterfactual World Models via Digital Twin-conditioned Video Diffusion</a> was accepted to the <strong>WACV 2027 Workshop (LVR)</strong>.</span></li>
   <li><span class="news-date">Aug 2026</span><span>Our video reasoning dataset paper (RVTBench) was published in <strong>Scientific Data</strong>.</span></li>
   <li><span class="news-date">Jun 2026</span><span><a href="https://doi.org/10.1007/s11263-026-02903-2">Reasoning Segmentation for Images and Videos: A Survey</a> was published in <strong>IJCV</strong>.</span></li>
@@ -46,7 +47,7 @@ News
   <li><span class="news-date">Jul 2025</span><span><a href="https://arxiv.org/abs/2507.16718">Temporally-Constrained Video Reasoning Segmentation and Automated Benchmark Construction</a> was accepted to <strong>MedAGI 2025</strong> as an oral.</span></li>
   <li><span class="news-date">Jun 2025</span><span><a href="https://arxiv.org/abs/2503.21056">Online Reasoning Video Segmentation with Just-in-Time Digital Twins</a> was accepted to <strong>ICCV 2025</strong>.</span></li>
   <li><span class="news-date">Jun 2025</span><span><a href="https://arxiv.org/abs/2503.21054">Operating Room Workflow Analysis via Reasoning Segmentation over Digital Twins</a> was accepted to <strong>MICCAI 2025</strong>.</span></li>
-  <li><span class="news-date">Sep 2024</span><span>Joined the <strong>ARCADE Lab</strong> at Johns Hopkins University, supervised by Prof. Mathias Unberath and mentored by Yiqing Shen.</span></li>
+  <li><span class="news-date">Sep 2024</span><span>Joined the <a class="blue" href="https://arcade.cs.jhu.edu/"><strong>ARCADE Lab</strong></a> at Johns Hopkins University, supervised by Prof. <a class="blue" href="https://mathiasunberath.github.io/">Mathias Unberath</a> and mentored by <a class="blue" href="https://yiqingshen.com/">Yiqing Shen</a>.</span></li>
 </ul>
 
 Publications
@@ -62,9 +63,9 @@ Publications
 <h2 class="pub-group">{{ parts[1] }}</h2>
 {% for publication in members %}
 <div class="pub">
-  <a class="pub-title" href="{{ publication.paperurl }}">{{ publication.title }}</a><br>
+  {% if publication.paperurl %}<a class="pub-title" href="{{ publication.paperurl }}">{{ publication.title }}</a>{% else %}<span class="pub-title">{{ publication.title }}</span>{% endif %}<br>
   <span class="pub-meta">{{ publication.authors }}</span><br>
-  <span class="pub-meta"><em>{{ publication.venue_short }}</em> &middot; <a href="{{ publication.paperurl }}">Paper</a>{% if publication.arxivurl != publication.paperurl %} &middot; <a href="{{ publication.arxivurl }}">arXiv</a>{% endif %} &middot; <a href="{{ publication.bibtexurl }}">BibTeX</a></span>
+  <span class="pub-meta"><em>{{ publication.venue_short }}</em>{% if publication.paperurl %} &middot; <a href="{{ publication.paperurl }}">Paper</a>{% endif %}{% if publication.arxivurl and publication.arxivurl != publication.paperurl %} &middot; <a href="{{ publication.arxivurl }}">arXiv</a>{% endif %}{% if publication.codeurl %} &middot; <a href="{{ publication.codeurl }}">Code</a>{% endif %}{% if publication.dataurl %} &middot; <a href="{{ publication.dataurl }}">Data</a>{% endif %}{% if publication.bibtexurl %} &middot; <a href="{{ publication.bibtexurl }}">BibTeX</a>{% endif %}{% if publication.note %}<br>{{ publication.note }}{% endif %}</span>
 </div>
 {% endfor %}
 {% endif %}
