@@ -64,6 +64,44 @@ To close this gap, we introduce ParaGen-Bench, the first benchmark for neural ne
 
 We conduct a comprehensive evaluation of ten representative methods spanning three paradigms: diffusion-based, hypernetwork-based, and large language model (LLM)-conditioned approaches. Results show that larger and more structurally complex target models exhibit greater performance gaps, parameter errors cause particularly severe downstream degradation in image segmentation and reinforcement learning, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks. Finally, we propose simple yet effective **LLM-instructed parameter generation (LPG)**, a two-stage baseline that combines structure-aware weight tokenization with prompt-conditioned latent generation.
 
+## Leaderboard
+
+Average performance of each method in each task domain. Click a column header to sort.
+
+{% assign lb = site.data.paragen_leaderboard %}
+<div class="lb-wrap">
+<table class="lb-table" id="paragen-lb">
+  <thead>
+    <tr><th data-type="text">Method</th><th data-type="text">Type</th>{% for c in lb.columns %}<th data-type="num">{{ c }}</th>{% endfor %}</tr>
+    <tr class="lb-ref"><td>{{ lb.reference.name }}</td><td>&ndash;</td>{% for v in lb.reference.scores %}<td>{{ v }}</td>{% endfor %}</tr>
+  </thead>
+  <tbody>
+    {% for m in lb.methods %}<tr><td class="lb-name">{{ m.name }}</td><td><span class="lb-type lb-{{ m.type | slugify }}">{{ m.type }}</span></td>{% for v in m.scores %}{% if v == nil %}<td data-v="">&ndash;</td>{% else %}<td data-v="{{ v }}">{{ v }}</td>{% endif %}{% endfor %}</tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="lb-note">Image and text classification: Top-1 accuracy (%). Image segmentation: mean IoU (%). LoRA adaptation: Pass@1 or accuracy (%). Reinforcement learning: mean episodic return. Each value is the average over the settings of the domain. Bold marks the best result among generation methods. &ndash;: the method does not apply to the domain.</p>
+<script>
+(function () {
+  var t = document.getElementById('paragen-lb'), body = t.tBodies[0], heads = t.tHead.rows[0].cells;
+  for (var c = 2; c < heads.length; c++) { var best = -Infinity, cell = null; Array.prototype.forEach.call(body.rows, function (r) { var v = r.cells[c].getAttribute('data-v'); if (v !== '' && +v > best) { best = +v; cell = r.cells[c]; } }); if (cell) cell.classList.add('lb-best'); }
+  Array.prototype.forEach.call(heads, function (h, c) {
+    h.addEventListener('click', function () {
+      var num = h.getAttribute('data-type') === 'num', dir = h.classList.contains('lb-desc') ? 1 : -1; if (!num && !h.classList.contains('lb-asc')) dir = 1;
+      Array.prototype.forEach.call(heads, function (x) { x.classList.remove('lb-asc', 'lb-desc'); }); h.classList.add(dir === 1 ? 'lb-asc' : 'lb-desc');
+      var rows = Array.prototype.slice.call(body.rows);
+      rows.sort(function (a, b) {
+        if (!num) return dir * a.cells[c].textContent.localeCompare(b.cells[c].textContent);
+        var x = a.cells[c].getAttribute('data-v'), y = b.cells[c].getAttribute('data-v');
+        if (x === '' && y === '') return 0; if (x === '') return 1; if (y === '') return -1; return dir * (x - y);
+      });
+      rows.forEach(function (r) { body.appendChild(r); });
+    });
+  });
+})();
+</script>
+
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/overview.png" alt="Overview of ParaGen-Bench">
   <figcaption>Overview of our proposed benchmark ParaGen-Bench.</figcaption>
