@@ -42,12 +42,12 @@ News
   <li><span class="news-date">Aug 2026</span><span>Our video reasoning dataset paper (RVTBench) was published in <strong>Scientific Data</strong>.</span></li>
   <li><span class="news-date">Jun 2026</span><span><a href="https://doi.org/10.1007/s11263-026-02903-2">Reasoning Segmentation for Images and Videos: A Survey</a> was published in <strong>IJCV</strong>.</span></li>
   <li><span class="news-date">Jun 2026</span><span><a href="https://arxiv.org/abs/2511.14100">Text-Driven Reasoning Video Editing via Reinforcement Learning on Digital Twin Representations</a> appeared in <strong>CVPR 2026 Findings</strong>.</span></li>
-  <li><span class="news-date">Jan 2026</span><span>Started my Ph.D. at <strong>Auburn University</strong>, advised by Prof. Jiaqi Wang.</span></li>
+  <li><span class="news-date">Jan 2026</span><span>Started my Ph.D. at Auburn University, joining the Rider Lab advised by Prof. <a class="blue" href="https://jackqqwang.github.io/">Jiaqi Wang</a>.</span></li>
   <li><span class="news-date">Jul 2025</span><span>Our paper <a href="https://arxiv.org/abs/2503.21056">Online Reasoning Video Segmentation with Just-in-Time Digital Twins</a> was selected for an <strong>oral presentation at ICCV 2025</strong>.</span></li>
   <li><span class="news-date">Jul 2025</span><span><a href="https://arxiv.org/abs/2507.16718">Temporally-Constrained Video Reasoning Segmentation and Automated Benchmark Construction</a> was accepted to <strong>MedAGI 2025</strong> as an oral.</span></li>
   <li><span class="news-date">Jun 2025</span><span><a href="https://arxiv.org/abs/2503.21056">Online Reasoning Video Segmentation with Just-in-Time Digital Twins</a> was accepted to <strong>ICCV 2025</strong>.</span></li>
   <li><span class="news-date">Jun 2025</span><span><a href="https://arxiv.org/abs/2503.21054">Operating Room Workflow Analysis via Reasoning Segmentation over Digital Twins</a> was accepted to <strong>MICCAI 2025</strong>.</span></li>
-  <li><span class="news-date">Sep 2024</span><span>Joined the <a class="blue" href="https://arcade.cs.jhu.edu/"><strong>ARCADE Lab</strong></a> at Johns Hopkins University, supervised by Prof. <a class="blue" href="https://mathiasunberath.github.io/">Mathias Unberath</a> and mentored by <a class="blue" href="https://yiqingshen.com/">Yiqing Shen</a>.</span></li>
+  <li><span class="news-date">Sep 2024</span><span>Joined the <a class="blue" href="https://arcade.cs.jhu.edu/">ARCADE Lab</a> at Johns Hopkins University, supervised by Prof. <a class="blue" href="https://mathiasunberath.github.io/">Mathias Unberath</a> and mentored by <a class="blue" href="https://yiqingshen.com/">Yiqing Shen</a>.</span></li>
 </ul>
 
 Publications
