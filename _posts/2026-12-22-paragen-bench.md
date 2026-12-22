@@ -162,14 +162,12 @@ We evaluate ten recent representative parameter generation baselines, along with
   <figcaption>Cross-task generalization on CIFAR-10 Binary Pairs, Mini-ImageNet 10-way, and CIFAR-10 Binary Subset. Top-1 accuracy (%) averaged over 10 sampled weights and 3 random seeds.<br><br><b>Cross-task generalization appears when the generation target has fewer parameters and the conditioning is dense.</b></figcaption>
 </figure>
 
-## Efficiency
+## Results on Efficiency
 
 <figure class="post-fig narrow">
   <img src="/images/blog/paragen-bench/efficiency.png" alt="Efficiency comparison on Qwen3-1.7B LoRA adaptation">
-  <figcaption>Efficiency comparison on Qwen3-1.7B LoRA adaptation.</figcaption>
+  <figcaption>Efficiency comparison on Qwen3-1.7B LoRA adaptation. FLOPs (G): compute per adapter. Latency (ms): wall-clock time. Throughput (gen/s): adapters generated per second.<br><br><b>Diffusion-based methods remain competitive in accuracy but cost far more compute per generation. In contrast, hypernetwork-based and LLM-conditioned methods avoid iterative denoising entirely and produce weights in a single forward pass.</b></figcaption>
 </figure>
-
-Diffusion-based methods remain competitive in accuracy but cost far more compute per generation. In contrast, hypernetwork-based and LLM-conditioned methods avoid iterative denoising entirely and produce weights in a single forward pass.
 
 ## Proposed Baseline: LPG
 
