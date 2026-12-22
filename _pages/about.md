@@ -83,7 +83,7 @@ Selected Work
 </div>
 
 <div class="sel-row">
-  <div class="sel-img"><span class="sel-badge">Under review</span><img src="/images/selected/lora-generation.png" alt="Effect of conditioning inputs on unseen-task performance"></div>
+  <div class="sel-img"><span class="sel-badge">Under review</span><img src="/images/selected/lora-generation-density.png" alt="Effect of training-task density on generalization"></div>
   <div class="sel-text">
     <a class="pub-title" href="https://arxiv.org/abs/2612.32552">LoRA Parameter Generation: What Works and What Comes Next</a><br>
     <span class="pub-meta"><strong>Chenjia Li</strong>, Zhou Yu, Yusen Zhang, Jiaqi Wang</span><br>
