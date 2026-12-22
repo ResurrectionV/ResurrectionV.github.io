@@ -124,6 +124,8 @@ ParaGen-Bench comprises 44,000 trained checkpoints spanning 41 architectures and
   <figcaption>Statistics of checkpoints and prompts across seven task domains.</figcaption>
 </figure>
 
+<div class="proj-banner"><h1 class="title is-1 proj-name">Experimental Results</h1></div>
+
 ## Evaluated Methods
 
 We evaluate ten recent representative parameter generation baselines, along with our proposed method LPG, and categorize them into three paradigms.
@@ -131,14 +133,6 @@ We evaluate ten recent representative parameter generation baselines, along with
 - **Diffusion-based** methods generate weights through iterative denoising, including P-Diff (<a href="https://arxiv.org/abs/2402.13144">Wang et al., 2024</a>), RPG (<a href="https://openreview.net/forum?id=65llKR17s4">Wang et al., 2025b</a>), D2NWG (<a href="https://arxiv.org/abs/2402.18153">Soro et al., 2025</a>), TINA (<a href="https://openreview.net/forum?id=Sg4OTjUPgB">Li et al., 2025</a>), and LoRAGen (<a href="https://openreview.net/forum?id=mrafO7aTYj">Huang et al., 2026</a>).
 - **Hypernetwork-based** methods generate weights in a single forward pass, including SANE (<a href="https://arxiv.org/abs/2406.09997">Sch&uuml;rholt et al., 2024</a>), HyperTransformer (<a href="https://arxiv.org/abs/2201.04182">Zhmoginov et al., 2022</a>), DnD (<a href="https://openreview.net/forum?id=fTkBZLxBzV">Liang et al., 2025</a>), and T2L (<a href="https://openreview.net/forum?id=zWskCdu3QA">Charakorn et al., 2025</a>).
 - **LLM-conditioned** methods use language-model representations as conditioning inputs, represented by NeuroGen (<a href="https://arxiv.org/abs/2505.12470">Wang et al., 2025a</a>).
-
-## Findings
-
-We identify three main findings across the benchmark from three perspectives.
-
-- **Task perspective.** Compared with image classification, text classification, and LoRA adaptation, the evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection.
-- **Training perspective.** Better training objectives improve LoRA generation: reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately, while direct optimization of the downstream task loss provides another effective training objective.
-- **Target model size perspective.** Performance gaps increase as target models grow larger, and architectures with mixed layer types show even larger gaps, with several examined methods reaching near-random performance.
 
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/table-classification.png" alt="Full parameter generation on image and text classification">
@@ -179,6 +173,14 @@ We propose LLM-instructed parameter generation (LPG), a simple yet effective two
 </figure>
 
 Each component plays an effective role across target models, and all three are necessary for LPG on the parameter generation tasks.
+
+## Findings
+
+We identify three main findings across the benchmark from three perspectives.
+
+- **Task perspective.** Compared with image classification, text classification, and LoRA adaptation, the evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection.
+- **Training perspective.** Better training objectives improve LoRA generation: reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately, while direct optimization of the downstream task loss provides another effective training objective.
+- **Target model size perspective.** Performance gaps increase as target models grow larger, and architectures with mixed layer types show even larger gaps, with several examined methods reaching near-random performance.
 
 ## Limitations and Future Directions
 
