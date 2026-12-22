@@ -1,29 +1,81 @@
 ---
 permalink: /
-title: "Homepage"
 author_profile: true
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
+  - /publications/
+  - /cv/
+  - /resume
+  - /portfolio/
 ---
 
-About Me
+<style>
+  .page__content h1[id] { scroll-margin-top: 5em; }
+  .pub { margin: 0 0 1.1em 0; line-height: 1.45; }
+  .pub-title { font-weight: bold; }
+  .pub-meta { font-size: 0.9em; opacity: 0.85; }
+  .news-list, .exp-list { list-style: none; padding-left: 0; }
+  .news-list li, .exp-list li { display: flex; margin-bottom: 0.5em; }
+  .news-date, .exp-date { flex: 0 0 7.5em; font-size: 0.9em; opacity: 0.75; }
+  .news-list li > span + span, .exp-list li > span + span { flex: 1; }
+</style>
+
+About
 ======
+{: #about}
+
 I am a PhD student in Computer Science at Auburn University, advised by Dr. [Jiaqi Wang](https://jackqqwang.github.io/index.html#publications).
 
-Prior to joining Auburn, I completed a Master’s degree in Computer Science at Johns Hopkins University, where I worked as a Graduate Research Assistant in the ARCADE Lab under the supervision of Prof. Mathias Unberath. My research at Johns Hopkins focused on multimodal visual reasoning, developing frameworks that integrate large language models (LLMs) and foundation vision models for tasks such as image and video segmentation, summarization, editing, and reasoning.
+My research is on multimodal AI: visual reasoning with large language models and vision foundation models, including image and video reasoning segmentation, benchmarks, and agent-based frameworks. My work has been published at ICCV (oral), MICCAI, and MedAGI (oral).
 
-Before joining Johns Hopkins, I completed my Bachelor of Science in Computer Science, Statistics, and Mathematics at Rutgers University–New Brunswick and pursued graduate coursework in Computing and Data Science at Boston University. I have also conducted research in **natural language processing, generative models, and multimodal AI**, collaborating with Prof. Michael LuValle and Prof. Ahmed Elgammal.  
-
-My recent work has been published at **ICCV(oral), MICCAI, and MedAGI(oral)**  and includes building benchmarks and agent-based frameworks for reasoning visual tasks.  
-
-**Research Keywords:** Artificial Intelligence, Machine Learning, Computer Vision, Visual Reasoning, Digital Twins, Multimodality, Generative Models, Natural Language Processing, LLM Math Reasoning
+Before Auburn, I completed my M.S. in Computer Science at Johns Hopkins University, where I worked in the ARCADE Lab with Prof. Mathias Unberath.
 
 News
 ======
-Jul 23, 2025 🎤 **ICCV 2025 Oral Presentation** confirmed for [*Online Reasoning Video Segmentation with Just-In-Time Digital Twins*](https://arxiv.org/abs/2503.21056).  
-Jul 22, 2025 🎉 **MedAGI 2025 (Oral)** acceptance for [*Temporally-Constrained Video Reasoning Segmentation and Automated Benchmark Construction*](https://arxiv.org/abs/2507.16718).  
-Jun 25, 2025 🎉 **ICCV 2025** acceptance for [*Online Reasoning Video Segmentation with Just-In-Time Digital Twins*](https://arxiv.org/abs/2503.21056).  
-Jun 17, 2025 🎉 **MICCAI 2025** acceptance for [*Operating Room Workflow Analysis via Reasoning Segmentation over Digital Twins*](https://arxiv.org/abs/2503.21054).  
-Sep 16, 2024 🚀 Joined the **ARCADE Lab** at Johns Hopkins University, supervised by Prof. Mathias Unberath and mentored by Yiqing Shen.  
+{: #news}
 
+<ul class="news-list">
+  <li><span class="news-date">Jul 2025</span><span>Our paper <a href="https://arxiv.org/abs/2503.21056">Online Reasoning Video Segmentation with Just-in-Time Digital Twins</a> was selected for an <strong>oral presentation at ICCV 2025</strong>.</span></li>
+  <li><span class="news-date">Jul 2025</span><span><a href="https://arxiv.org/abs/2507.16718">Temporally-Constrained Video Reasoning Segmentation and Automated Benchmark Construction</a> was accepted to <strong>MedAGI 2025</strong> as an oral.</span></li>
+  <li><span class="news-date">Jun 2025</span><span><a href="https://arxiv.org/abs/2503.21056">Online Reasoning Video Segmentation with Just-in-Time Digital Twins</a> was accepted to <strong>ICCV 2025</strong>.</span></li>
+  <li><span class="news-date">Jun 2025</span><span><a href="https://arxiv.org/abs/2503.21054">Operating Room Workflow Analysis via Reasoning Segmentation over Digital Twins</a> was accepted to <strong>MICCAI 2025</strong>.</span></li>
+  <li><span class="news-date">Sep 2024</span><span>Joined the <strong>ARCADE Lab</strong> at Johns Hopkins University, supervised by Prof. Mathias Unberath and mentored by Yiqing Shen.</span></li>
+</ul>
+
+Publications
+======
+{: #publications}
+
+{% if site.author.googlescholar %}A full list is on my [Google Scholar profile]({{ site.author.googlescholar }}).{% endif %}
+
+{% assign publications = site.publications | sort: "date" | reverse %}
+{% for publication in publications %}
+<div class="pub">
+  <a class="pub-title" href="{{ publication.paperurl }}">{{ publication.title }}</a><br>
+  <span class="pub-meta">{{ publication.authors }}</span><br>
+  <span class="pub-meta"><em>{{ publication.venue_short }}</em> &middot; <a href="{{ publication.paperurl }}">Paper</a> &middot; <a href="{{ publication.bibtexurl }}">BibTeX</a></span>
+</div>
+{% endfor %}
+
+Experience
+======
+{: #experience}
+
+**Education**
+
+<ul class="exp-list">
+  <li><span class="exp-date">2026 &ndash; present</span><span>Ph.D. in Computer Science and Software Engineering, Auburn University (expected 2029)</span></li>
+  <li><span class="exp-date">2025</span><span>M.S.E. in Computer Science, Johns Hopkins University</span></li>
+  <li><span class="exp-date">2024</span><span>M.S. in Computing &amp; Data Science, Boston University</span></li>
+  <li><span class="exp-date">2023</span><span>B.S. in Computer Science, Rutgers University</span></li>
+</ul>
+
+**Research**
+
+<ul class="exp-list">
+  <li><span class="exp-date">2026 &ndash; present</span><span>PhD Student, Auburn University. Advisor: Jiaqi Wang.</span></li>
+  <li><span class="exp-date">2024 &ndash; 2025</span><span>Graduate Researcher, ARCADE Lab, Johns Hopkins University. Reasoning segmentation, video editing and retrieval with multimodal LLMs. Advisor: Mathias Unberath; mentor: Yiqing Shen.</span></li>
+  <li><span class="exp-date">2023</span><span>Research Assistant, Art and AI Laboratory, Rutgers University. Diffusion and generative models. Advisor: Ahmed Elgammal.</span></li>
+  <li><span class="exp-date">2022</span><span>Research Assistant, Rutgers University. Textual analysis and natural language processing. Advisor: Michael LuValle.</span></li>
+</ul>
