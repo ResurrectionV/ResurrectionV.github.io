@@ -1,6 +1,6 @@
 ---
 title: "LoRA Parameter Generation: What Works and What Comes Next"
-date: 2026-12-21
+date: 2026-12-22 09:00:00 -0600
 permalink: /blog/lora-generation/
 blog: true
 excerpt: "A systematic analysis of five LoRA generation methods across task-level and context-level settings."

@@ -1,6 +1,6 @@
 ---
 title: "ParaGen-Bench: A Benchmark for Neural Network Parameter Generation"
-date: 2026-12-22
+date: 2026-12-22 11:00:00 -0600
 permalink: /blog/paragen-bench/
 blog: true
 excerpt: "44,000 trained checkpoints, 41 architectures, 29 datasets and seven task domains for comparing parameter generation methods under one protocol."
