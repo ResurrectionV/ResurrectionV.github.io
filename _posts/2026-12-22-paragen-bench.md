@@ -106,7 +106,7 @@ Image and text classification: Top-1 accuracy (%). Image segmentation: mean IoU 
   <figcaption>Overview of our proposed benchmark ParaGen-Bench.</figcaption>
 </figure>
 
-## ParaGen-Bench
+<div class="proj-banner"><h1 class="title is-1 proj-name">ParaGen-Bench Dataset</h1></div>
 
 ParaGen-Bench comprises 44,000 trained checkpoints spanning 41 architectures and 29 datasets across seven task domains: image classification, text classification, image segmentation, reinforcement learning, and LoRA adaptation including mathematical reasoning, code generation, and multimodal understanding. Each checkpoint is paired with 50 paraphrased natural-language prompts and structured metadata capturing training trajectories and hyperparameters. This broad coverage enables direct comparison of different methods under the same target models and downstream evaluation.
 
