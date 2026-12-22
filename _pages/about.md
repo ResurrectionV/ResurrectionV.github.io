@@ -24,6 +24,14 @@ redirect_from:
   .news-date, .exp-date { flex: 0 0 7.5em; font-size: 0.9em; opacity: 0.75; }
   .news-list li > span + span, .exp-list li > span + span { flex: 1; }
   .news-list { max-height: 300px; overflow-y: scroll; padding-right: 0.5em; }
+  .sel-row { display: flex; gap: 1.2em; align-items: center; margin: 0 0 1.4em 0; }
+  .sel-img { flex: 0 0 30%; position: relative; background: #fff; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .sel-img img { max-width: 94%; max-height: 90%; display: block; }
+  .sel-badge { position: absolute; top: 0; left: 0; background: #1f6fd0; color: #fff; font-size: 0.68em; font-weight: bold; padding: 0.15em 0.55em; border-radius: 5px 0 5px 0; }
+  .sel-text { flex: 1; line-height: 1.45; }
+  .sel-btn { display: inline-block; font-size: 0.8em; padding: 0.1em 0.7em; margin: 0.35em 0.4em 0 0; border: 1px solid #1f6fd0; border-radius: 4px; color: #1f6fd0; text-decoration: none; }
+  .sel-btn:hover { background: #1f6fd0; color: #fff; text-decoration: none; }
+  @media (max-width: 600px) { .sel-row { flex-direction: column; align-items: stretch; } .sel-img { flex: none; } }
 </style>
 
 About
@@ -50,6 +58,29 @@ News
   <li><span class="news-date">Jun 2025</span><span><a href="https://arxiv.org/abs/2503.21054">Operating Room Workflow Analysis via Reasoning Segmentation over Digital Twins</a> was accepted to <strong>MICCAI 2025</strong>.</span></li>
   <li><span class="news-date">Sep 2024</span><span>Joined the <a class="blue" href="https://arcade.cs.jhu.edu/">ARCADE Lab</a> at Johns Hopkins University, supervised by Prof. <a class="blue" href="https://mathiasunberath.github.io/">Mathias Unberath</a> and mentored by <a class="blue" href="https://yiqingshen.com/">Yiqing Shen</a>.</span></li>
 </ul>
+
+Selected Work
+======
+{: #selected}
+
+<div class="sel-row">
+  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/paragen-bench.png" alt="ParaGen-Bench task coverage"></div>
+  <div class="sel-text">
+    <span class="pub-title">ParaGen-Bench: A Benchmark for Neural Network Parameter Generation</span><br>
+    <span class="pub-meta"><strong>Chenjia Li</strong>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</span><br>
+    <span class="pub-meta"><em>ICLR 2027</em></span><br>
+    <a class="sel-btn" href="https://github.com/ResurrectionV/ParaGen-Bench">Code</a><a class="sel-btn" href="https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench">Data</a>
+  </div>
+</div>
+
+<div class="sel-row">
+  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/stage.png" alt="STAGE: scaling task-specific adapter banks"></div>
+  <div class="sel-text">
+    <span class="pub-title">STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples</span><br>
+    <span class="pub-meta">Md Sajid Ahmed*, <strong>Chenjia Li</strong>*, Jiaqi Wang, Ruiquan Huang</span><br>
+    <span class="pub-meta"><em>ICLR 2027</em> &middot; * Equal contribution</span>
+  </div>
+</div>
 
 Publications
 ======
