@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | escape }}">
+  <title>{{ page.title | escape }}</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/project/project.css">
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" onclick="this.classList.toggle('is-active');document.getElementById('proj-menu').classList.toggle('is-active');">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu" id="proj-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="/"><span class="icon"><i class="fas fa-home"></i></span></a>
+      <a class="navbar-item" href="/blog/">Blog</a>
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">More Research</a>
+        <div class="navbar-dropdown">
+          {% assign blog_posts = site.posts | where: "blog", true %}
+          {% for post in blog_posts %}<a class="navbar-item" href="{{ post.url }}">{{ post.nav_title | default: post.title }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            <span class="proj-name" style="vertical-align: middle">{{ page.proj_name }}</span>
+          </h1>
+          {% if page.subtitle %}<h2 class="subtitle is-3 publication-subtitle">{{ page.subtitle }}</h2>{% endif %}
+          <div class="is-size-5 publication-authors">
+            {% for a in page.authors %}<span class="author-block">{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.mark %}<sup>{{ a.mark }}</sup>{% endif %}{% unless forloop.last %},{% endunless %}</span>
+            {% endfor %}
+          </div>
+          <div class="is-size-5 publication-authors">
+            {% if page.affiliation %}<span class="author-block">{{ page.affiliation }}</span><br>{% endif %}
+            {% if page.venue %}<span class="publication-venue">{{ page.venue }}</span>{% endif %}
+            {% if page.author_note %}<br><span class="is-size-6">{{ page.author_note }}</span>{% endif %}
+          </div>
+          {% if page.links %}
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              {% for l in page.links %}<span class="link-block">
+                <a href="{{ l.url }}" class="external-link button is-normal is-rounded is-dark">
+                  {% if l.emoji %}<span class="icon"><span style="font-size:18px">{{ l.emoji }}</span></span>{% else %}<span class="icon"><i class="{{ l.icon }}"></i></span>{% endif %}
+                  <span>{{ l.label }}</span>
+                </a>
+              </span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 1rem;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full content proj-body">
+{{ content }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="columns is-centered">
+    <div class="column is-8">
+      <div class="content">
+        <p style="text-align: center;">
+          Page layout adapted from <a href="https://github.com/yszh8/hrscene">HRScene</a>, which is adapted from
+          <a href="https://mathvista.github.io/">MathVista</a> and <a href="https://nerfies.github.io/">Nerfies</a>.
+          <br>
+          Licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

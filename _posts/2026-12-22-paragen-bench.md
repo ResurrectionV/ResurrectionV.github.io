@@ -3,30 +3,35 @@ title: "ParaGen-Bench: A Benchmark for Neural Network Parameter Generation"
 date: 2026-12-22
 permalink: /blog/paragen-bench/
 blog: true
-author_profile: false
-read_time: false
-share: false
-comments: false
-related: false
 excerpt: "44,000 trained checkpoints, 41 architectures, 29 datasets and seven task domains for comparing parameter generation methods under one protocol."
 teaser: /images/selected/paragen-bench-overview.png
+layout: project
+sitemap: true
+proj_name: "ParaGen-Bench"
+subtitle: "A Benchmark for Neural Network Parameter Generation"
+nav_title: "ParaGen-Bench"
+authors:
+  - name: "Chenjia Li"
+    url: "https://resurrectionv.github.io/"
+  - name: "Ruiquan Huang"
+  - name: "Yusen Zhang"
+  - name: "Xi Li"
+  - name: "Jiaqi Wang"
+    url: "https://jackqqwang.github.io/"
+venue: "ICLR 2027"
+links:
+  - label: "arXiv"
+    url: "https://arxiv.org/abs/2612.31592"
+    icon: "ai ai-arxiv"
+  - label: "Code"
+    url: "https://github.com/ResurrectionV/ParaGen-Bench"
+    icon: "fab fa-github"
+  - label: "Dataset"
+    url: "https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench"
+    emoji: "🤗"
 ---
 
-<style>
-  .post-meta { font-size: 0.9em; opacity: 0.85; margin-bottom: 0.3em; }
-  .post-btn { display: inline-block; font-size: 0.85em; padding: 0.15em 0.8em; margin: 0.4em 0.4em 0.8em 0; border: 1px solid #1f6fd0; border-radius: 4px; color: #1f6fd0; text-decoration: none; }
-  .post-btn:hover { background: #1f6fd0; color: #fff; text-decoration: none; }
-  .post-fig { margin: 1.2em 0 1.4em 0; text-align: center; }
-  .post-fig img { max-width: 100%; background: #fff; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; padding: 8px; box-sizing: border-box; }
-  .post-fig.narrow img { max-width: 72%; }
-  .post-fig figcaption { font-size: 0.85em; opacity: 0.85; margin-top: 0.4em; }
-  .pagination { display: none; }
-  @media (max-width: 600px) { .post-fig.narrow img { max-width: 100%; } }
-</style>
-
-<div class="post-meta"><strong>Chenjia Li</strong>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</div>
-<div class="post-meta"><em>ICLR 2027</em></div>
-<a class="post-btn" href="https://arxiv.org/abs/2612.31592">Paper</a><a class="post-btn" href="https://github.com/ResurrectionV/ParaGen-Bench">Code</a><a class="post-btn" href="https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench">Data</a>
+## Abstract
 
 Neural network parameter generation is a paradigm of producing the trained weights of a target network through a learned generator. It has emerged as a new direction for acquiring model parameters beyond hand-designed algorithms and backpropagation. However, the field still lacks a benchmark that enables comprehensive and standardized comparison across existing methods and provides a systematic understanding of the current state of development. To close this gap, we introduce ParaGen-Bench, the first benchmark for neural network parameter generation, covering **image classification, text classification, image segmentation, reasoning, coding, multimodal understanding, and reinforcement learning**. It comprises **44,000 trained checkpoints** across **41 architectures** and **29 datasets**, each paired with **50 paraphrased prompts** and structured metadata capturing training trajectories and hyperparameters. We conduct a comprehensive evaluation of ten representative methods spanning three paradigms: diffusion-based, hypernetwork-based, and large language model (LLM)-conditioned approaches. Results show that larger and more structurally complex target models exhibit greater performance gaps, parameter errors cause particularly severe downstream degradation in image segmentation and reinforcement learning, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks. Finally, we propose simple yet effective **LLM-instructed parameter generation (LPG)**, a two-stage baseline that combines structure-aware weight tokenization with prompt-conditioned latent generation.
 
@@ -111,7 +116,7 @@ Each component plays an effective role across target models, and all three are n
 
 ParaGen-Bench does not include several specialized domains such as finance, law, and healthcare. We have not evaluated full-parameter generation for billion-scale models. Robustness to noisy, ambiguous, or adversarial instructions remains underexplored. Future exploration should include more domain-specific tasks, develop more effective and efficient training strategies for parameter generation, and strengthen the robustness of conditional parameter generation.
 
-## Citation
+## BibTeX
 
 ```bibtex
 @inproceedings{li2027paragenbench,

@@ -14,7 +14,6 @@ redirect_from:
   .page__content h1[id] { scroll-margin-top: 5em; }
   .about-text a, a.blue { color: #1f6fd0; text-decoration: none; }
   .about-text a:hover, a.blue:hover { text-decoration: underline; }
-  html[data-theme="dark"] .about-text a, html[data-theme="dark"] a.blue { color: #6db3ff; }
   .pub-group { font-size: 1.05em; margin: 1.2em 0 0.7em 0; border-bottom: none; }
   .pub { margin: 0 0 1.1em 0; line-height: 1.45; }
   .pub-title { font-weight: bold; }
@@ -58,6 +57,15 @@ News
   <li><span class="news-date">Jun 2025</span><span><a href="https://arxiv.org/abs/2503.21054">Operating Room Workflow Analysis via Reasoning Segmentation over Digital Twins</a> was accepted to <strong>MICCAI 2025</strong>.</span></li>
   <li><span class="news-date">Sep 2024</span><span>Joined the <a class="blue" href="https://arcade.cs.jhu.edu/">ARCADE Lab</a> at Johns Hopkins University, supervised by Prof. <a class="blue" href="https://mathiasunberath.github.io/">Mathias Unberath</a> and mentored by <a class="blue" href="https://yiqingshen.com/">Yiqing Shen</a>.</span></li>
 </ul>
+
+Research Overview
+======
+{: #overview}
+
+My recent work studies **neural network parameter generation**: producing the trained weights of a target network through a learned generator instead of a separate optimization process for every new task. Three works follow one line. [ParaGen-Bench](/blog/paragen-bench/) builds a unified benchmark that makes existing methods comparable. [STAGE](/blog/stage/) scales LoRA generation with banks of up to 100,000 fitted adapters. [LoRA Parameter Generation: What Works and What Comes Next](/blog/lora-generation/) analyzes what current methods can achieve and where they fall short.
+{: .about-text}
+
+<a class="sel-btn" href="/blog/research-overview/">Read the full story</a>
 
 Selected Work
 ======

@@ -1,0 +1,81 @@
+---
+title: "Neural Network Parameter Generation: From a Unified Benchmark to Scaled LoRA Generation"
+date: 2026-12-23
+permalink: /blog/research-overview/
+blog: true
+excerpt: "How three works connect: a unified benchmark for parameter generation, scaling LoRA generation with large adapter banks, and an analysis of what works and what comes next."
+teaser: /images/selected/paragen-bench-overview.png
+layout: project
+proj_name: "Research Overview"
+subtitle: "Neural Network Parameter Generation: From a Unified Benchmark to Scaled LoRA Generation, and What Comes Next"
+nav_title: "Research Overview"
+authors:
+  - name: "Chenjia Li"
+    url: "https://resurrectionv.github.io/"
+affiliation: "Rider Lab, Auburn University"
+---
+
+## Can Model Parameters Be Generated?
+
+Neural network parameter generation is a paradigm of producing the trained weights of a target network through a learned generator. It has emerged as a new direction for acquiring model parameters beyond hand-designed algorithms and backpropagation. Instead of running a separate optimization process for every new task, a generator produces the weights directly from a task description or a few examples.
+
+This page connects three of our works on this question. We first build a benchmark that makes existing methods comparable. We then study how to scale LoRA generation with large banks of fitted adapters. Finally, we analyze what current LoRA generation methods can already achieve and what comes next.
+
+<div class="series">
+  <a href="/blog/paragen-bench/"><span class="step">Step 1 &middot; Benchmark</span><span class="name">ParaGen-Bench</span><span class="desc">A benchmark for neural network parameter generation.</span></a>
+  <a href="/blog/stage/"><span class="step">Step 2 &middot; Scaling</span><span class="name">STAGE</span><span class="desc">Scaling task-specific LoRA generation from few-shot examples.</span></a>
+  <a href="/blog/lora-generation/"><span class="step">Step 3 &middot; Analysis</span><span class="name">LoRA Parameter Generation</span><span class="desc">What works and what comes next.</span></a>
+</div>
+
+## Step 1: A Unified Benchmark
+
+Many parameter generation methods have been proposed, spanning diffusion-based, hypernetwork-based, and LLM-conditioned approaches. However, the field still lacks a benchmark that enables comprehensive and standardized comparison across existing methods and provides a systematic understanding of the current state of development.
+
+To close this gap, we introduce <a href="/blog/paragen-bench/">ParaGen-Bench</a>, the first benchmark for neural network parameter generation. It comprises **44,000 trained checkpoints** across **41 architectures** and **29 datasets** in seven task domains, each paired with **50 paraphrased prompts** and structured metadata. This broad coverage enables direct comparison of different methods under the same target models and downstream evaluation.
+
+<figure class="post-fig">
+  <img src="/images/blog/paragen-bench/overview.png" alt="Overview of ParaGen-Bench">
+  <figcaption>Overview of our proposed benchmark ParaGen-Bench.</figcaption>
+</figure>
+
+We evaluate ten representative methods and identify three main findings.
+
+- **Task perspective.** The evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection.
+- **Training perspective.** Better training objectives improve LoRA generation: reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately.
+- **Target model size perspective.** Performance gaps increase as target models grow larger, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks.
+
+<div class="read-more"><a class="button is-rounded is-dark" href="/blog/paragen-bench/">Read more about ParaGen-Bench</a></div>
+
+## Step 2: Scaling LoRA Generation
+
+The benchmark shows that gaps remain between generated and trained LoRA adapters. This leads to the next question: can previously optimized task adapters serve as supervision for generating a new adapter, and how does generation change as this supervision grows?
+
+We introduce <a href="/blog/stage/">STAGE</a>, a conditional Flow Matching framework that generates LoRA adapters directly from support examples without gradient-based adapter fitting at deployment. For image classification, we construct up to **100,000 fitted adapters per dataset-backbone pair**, and compare bank sizes of 1K, 10K, and 100K.
+
+<figure class="post-fig">
+  <img src="/images/blog/stage/scaling.png" alt="Scaling task-specific adapter banks">
+  <figcaption>Scaling task-specific adapter banks. (a) Image classification: increasing the task-specific LoRA bank from 1K to 100K adapters per dataset&ndash;backbone pair improves the accuracy of generated adapters. (b) Text generation: scaling the task-specific adapter bank from 200 to 1K adapters per dataset similarly improves downstream task adaptation.</figcaption>
+</figure>
+
+At a fixed generation budget, support-selected accuracy increases from the 1K to the 100K bank in all six dataset-backbone settings. These findings suggest that fitted adapters can serve as reusable training data, and that larger banks improve generation quality at a fixed inference budget.
+
+<div class="read-more"><a class="button is-rounded is-dark" href="/blog/stage/">Read more about STAGE</a></div>
+
+## Step 3: What Works and What Comes Next
+
+With a benchmark and a way to scale, we step back and ask what existing LoRA generation methods can actually achieve. We systematically investigate **five typical LoRA generation methods** across both task-level and context-level settings, evaluating their performance and efficiency against **five created baselines**.
+
+**What works.** Task- and context-level LoRA generation achieve performance comparable to task-specific SFT on seen tasks and to context distillation at substantially lower adaptation costs.
+
+**What comes next.** Current LoRA generation methods show limited generalization to unseen tasks. Training on more diverse task combinations can improve generalization to unseen tasks. Task-condition following should be taken into consideration when we evaluate LoRA generation.
+
+<figure class="post-fig narrow">
+  <img src="/images/blog/lora-generation/density.png" alt="Effect of training-task density on generalization">
+  <figcaption>Effect of training-task density on generalization. Generators are trained on increasing numbers of tasks defined by combinations of eight DBpedia classes and evaluated on 20 unseen tasks.</figcaption>
+</figure>
+
+<div class="read-more"><a class="button is-rounded is-dark" href="/blog/lora-generation/">Read more about the analysis</a></div>
+
+## Summary
+
+The three works follow one line. ParaGen-Bench makes parameter generation methods comparable and shows where the gaps are. STAGE shows that scaling task&ndash;adapter supervision is a promising direction for closing them. The analysis clarifies what existing LoRA generation methods can achieve, and points future research to generalization to unseen tasks and to evaluation dimensions beyond downstream task performance, such as task-condition following.

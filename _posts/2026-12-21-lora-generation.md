@@ -3,30 +3,31 @@ title: "LoRA Parameter Generation: What Works and What Comes Next"
 date: 2026-12-21
 permalink: /blog/lora-generation/
 blog: true
-author_profile: false
-read_time: false
-share: false
-comments: false
-related: false
 excerpt: "A systematic analysis of five LoRA generation methods across task-level and context-level settings."
 teaser: /images/selected/lora-generation-density.png
+layout: project
+sitemap: true
+proj_name: "LoRA Parameter Generation"
+subtitle: "What Works and What Comes Next"
+nav_title: "LoRA Parameter Generation"
+authors:
+  - name: "Chenjia Li"
+    url: "https://resurrectionv.github.io/"
+  - name: "Zhou Yu"
+  - name: "Yusen Zhang"
+  - name: "Jiaqi Wang"
+    url: "https://jackqqwang.github.io/"
+venue: "Under review"
+links:
+  - label: "arXiv"
+    url: "https://arxiv.org/abs/2612.32552"
+    icon: "ai ai-arxiv"
+  - label: "Code"
+    url: "https://github.com/ResurrectionV/LoRAGenAnalysis"
+    icon: "fab fa-github"
 ---
 
-<style>
-  .post-meta { font-size: 0.9em; opacity: 0.85; margin-bottom: 0.3em; }
-  .post-btn { display: inline-block; font-size: 0.85em; padding: 0.15em 0.8em; margin: 0.4em 0.4em 0.8em 0; border: 1px solid #1f6fd0; border-radius: 4px; color: #1f6fd0; text-decoration: none; }
-  .post-btn:hover { background: #1f6fd0; color: #fff; text-decoration: none; }
-  .post-fig { margin: 1.2em 0 1.4em 0; text-align: center; }
-  .post-fig img { max-width: 100%; background: #fff; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; padding: 8px; box-sizing: border-box; }
-  .post-fig.narrow img { max-width: 72%; }
-  .post-fig figcaption { font-size: 0.85em; opacity: 0.85; margin-top: 0.4em; }
-  .pagination { display: none; }
-  @media (max-width: 600px) { .post-fig.narrow img { max-width: 100%; } }
-</style>
-
-<div class="post-meta"><strong>Chenjia Li</strong>, Zhou Yu, Yusen Zhang, Jiaqi Wang</div>
-<div class="post-meta"><em>Under review</em></div>
-<a class="post-btn" href="https://arxiv.org/abs/2612.32552">Paper</a><a class="post-btn" href="https://github.com/ResurrectionV/LoRAGenAnalysis">Code</a>
+## Abstract
 
 LoRA generation has recently emerged as an approach to language model adaptation, producing LoRA adapters from natural language descriptions in a single forward pass without per-task training. Despite recent progress, the capabilities and limitations of existing LoRA generation methods remain insufficiently understood. Therefore, a systematic analysis is timely to clarify what existing methods can achieve and inform future research. In this work, we systematically investigate and curate **five typical LoRA generation methods** across both **task-level and context-level settings**, evaluating their performance and efficiency against **five created baselines**, showcasing the critical issues with current LoRA generators. Our analysis yields **four findings**: (1) task- and context-level LoRA generation achieve performance comparable to task-specific SFT on seen tasks and to context distillation at substantially lower adaptation costs. (2) current LoRA generation methods show limited generalization to unseen tasks. (3) we find that training on more diverse task combinations can improve generalization to unseen tasks. (4) task-condition following should be taken into consideration when we evaluate LoRA generation.
 
@@ -100,7 +101,7 @@ LoRA generation has recently emerged as an approach to language model adaptation
 
 We suggest that future research should focus on (1) improving generalization to unseen tasks to achieve performance comparable to task-specific SFT, and (2) considering additional evaluation dimensions beyond downstream task performance, such as task-condition following, when assessing LoRA generation methods.
 
-## Citation
+## BibTeX
 
 ```bibtex
 @article{li2026loragen,

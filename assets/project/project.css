@@ -1,0 +1,26 @@
+/* Page style adapted from the HRScene / MathVista / Nerfies project pages (CC BY-SA 4.0). */
+body { font-family: 'Noto Sans', sans-serif; }
+.proj-name { font-variant: small-caps; font-weight: bold; }
+.publication-title, .publication-authors, .publication-subtitle { font-family: 'Google Sans', sans-serif; }
+.publication-authors a { color: hsl(204, 86%, 53%) !important; }
+.publication-authors a:hover { text-decoration: underline; }
+.publication-venue { color: #555; font-weight: bold; }
+.author-block { display: inline-block; margin-right: 0.35em; }
+.link-block a { margin: 5px 3px; }
+.proj-body.content h2 { font-family: 'Google Sans', sans-serif; font-size: 2rem; font-weight: 600; text-align: center; margin: 2.2em 0 0.9em 0; }
+.proj-body.content h2:first-child { margin-top: 0; }
+.proj-body.content h3 { font-size: 1.35rem; margin-top: 1.6em; }
+.proj-body.content p, .proj-body.content li { text-align: justify; }
+.proj-body figure.post-fig { margin: 1.6em auto; text-align: center; background: #fff; border-radius: 6px; box-shadow: 0 0.5em 1em -0.125em rgba(10,10,10,.1), 0 0 0 1px rgba(10,10,10,.02); padding: 1.25rem; }
+.proj-body figure.post-fig img { max-width: 100%; height: auto; }
+.proj-body figure.post-fig.narrow img { max-width: 72%; }
+.proj-body figure.post-fig figcaption { font-size: 0.9em; color: #4a4a4a; margin-top: 0.6em; font-style: normal; text-align: center; }
+.proj-body pre { background: #f5f5f5; font-size: 0.85em; text-align: left; }
+.proj-body .read-more { text-align: center; margin: 0.4em 0 0.6em 0; }
+.proj-body .series { display: flex; gap: 1em; flex-wrap: wrap; justify-content: center; margin: 1.2em 0; }
+.proj-body .series a { flex: 1 1 14em; max-width: 19em; border: 1px solid #dbdbdb; border-radius: 6px; padding: 0.9em 1em; color: #363636; text-align: left; }
+.proj-body .series a:hover { border-color: hsl(204, 86%, 53%); }
+.proj-body .series .step { font-size: 0.8em; font-weight: bold; color: hsl(204, 86%, 53%); text-transform: uppercase; letter-spacing: 0.04em; }
+.proj-body .series .name { display: block; font-weight: bold; margin: 0.15em 0; }
+.proj-body .series .desc { font-size: 0.88em; color: #4a4a4a; }
+@media (max-width: 768px) { .proj-body figure.post-fig.narrow img { max-width: 100%; } .proj-body.content p, .proj-body.content li { text-align: left; } }
