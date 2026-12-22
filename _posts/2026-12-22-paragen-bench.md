@@ -34,48 +34,42 @@ teaser: /images/selected/paragen-bench-overview.png
 <div class="post-meta"><em>ICLR 2027</em></div>
 <a class="post-btn" href="https://arxiv.org/abs/2612.31592">Paper</a><a class="post-btn" href="https://github.com/ResurrectionV/ParaGen-Bench">Code</a><a class="post-btn" href="https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench">Data</a>
 
-Neural network parameter generation trains a generator that outputs the weights of a target network directly, instead of obtaining them by gradient descent. Many methods have been proposed, but each was studied on its own target architectures, tasks, conditioning inputs and evaluation protocol, so their numbers cannot be compared. ParaGen-Bench puts them on the same targets and the same downstream evaluation.
+Neural network parameter generation is a paradigm of producing the trained weights of a target network through a learned generator. It has emerged as a new direction for acquiring model parameters beyond hand-designed algorithms and backpropagation. However, the field still lacks a benchmark that enables comprehensive and standardized comparison across existing methods and provides a systematic understanding of the current state of development. To close this gap, we introduce ParaGen-Bench, the first benchmark for neural network parameter generation, covering image classification, text classification, image segmentation, reasoning, coding, multimodal understanding, and reinforcement learning. It comprises 44,000 trained checkpoints across 41 architectures and 29 datasets, each paired with 50 paraphrased prompts and structured metadata capturing training trajectories and hyperparameters. We conduct a comprehensive evaluation of ten representative methods spanning three paradigms: diffusion-based, hypernetwork-based, and large language model (LLM)-conditioned approaches. Results show that larger and more structurally complex target models exhibit greater performance gaps, parameter errors cause particularly severe downstream degradation in image segmentation and reinforcement learning, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks. Finally, we propose simple yet effective LLM-instructed parameter generation (LPG), a two-stage baseline that combines structure-aware weight tokenization with prompt-conditioned latent generation.
 
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/overview.png" alt="Overview of ParaGen-Bench">
-  <figcaption>Overview of ParaGen-Bench: seven task domains, 285 architecture&ndash;dataset pairs with structured metadata, 14,250 prompts and 44,000 checkpoints.</figcaption>
+  <figcaption>Overview of our proposed benchmark ParaGen-Bench.</figcaption>
 </figure>
 
-## What is in the benchmark
+## ParaGen-Bench
 
-ParaGen-Bench contains **44,000 trained checkpoints** across **41 architectures** and **29 datasets** in seven task domains: image classification, text classification, image segmentation, mathematical reasoning, code generation, multimodal understanding and reinforcement learning. Mathematical reasoning, code generation and multimodal understanding are LoRA adapters of language and vision-language models; the other four domains are full networks.
-
-Each of the 285 architecture&ndash;dataset pairs comes with:
-
-- a pool of checkpoints collected after the model has converged (200 for classification and segmentation, 100 for the other domains);
-- metadata recording the training configuration, the loss and validation trajectories, and the downstream performance of every checkpoint;
-- 50 paraphrased natural-language prompts describing the task and the target architecture, split 30 / 10 / 10 into train, validation and test.
+ParaGen-Bench comprises 44,000 trained checkpoints spanning 41 architectures and 29 datasets across seven task domains: image classification, text classification, image segmentation, reinforcement learning, and LoRA adaptation including mathematical reasoning, code generation, and multimodal understanding. Each checkpoint is paired with 50 paraphrased natural-language prompts and structured metadata capturing training trajectories and hyperparameters. This broad coverage enables direct comparison of different methods under the same target models and downstream evaluation.
 
 <figure class="post-fig">
   <img src="/images/blog/paragen-bench/pipeline.png" alt="Construction pipeline of ParaGen-Bench">
-  <figcaption>Construction pipeline: pick a dataset and a target architecture, fix the training configuration, record metadata while collecting checkpoints, then expand a base prompt template into a prompt set with an LLM.</figcaption>
+  <figcaption>Overview of the construction pipeline and examples.</figcaption>
 </figure>
 
-Two checks keep the pools usable as generation targets. Every target model is trained to convergence before collection starts, and the downstream performance inside each pool must have a standard deviation below two percentage points. Near-duplicate prompts are removed, and ten prompts per pair are checked by hand.
+For each architecture&ndash;dataset pair, we first initialize the corresponding metadata entry with the dataset, target architecture, and training configuration. We then train the target model to convergence and continue optimization from the converged checkpoint using a new optimizer and a learning rate selected for that pair. During collection, we record the training hyperparameters, loss and validation trajectories, downstream performance, and parameter statistics for each checkpoint. We collect 200 consecutive checkpoints for image classification, text classification, and image segmentation, and 100 checkpoints for mathematical reasoning, code generation, multimodal understanding, and reinforcement learning.
+
+We perform quality control on both checkpoint pools and prompt annotations. We require the standard deviation of the downstream performance within each collected checkpoint pool to remain below two percentage points of the task metric. For prompts, we remove near-duplicate instructions and randomly sample 10 prompts from each architecture&ndash;dataset pair for human verification.
 
 <figure class="post-fig narrow">
   <img src="/images/blog/paragen-bench/statistics.png" alt="Checkpoint and prompt statistics">
-  <figcaption>Share of checkpoints (left) and prompts (right) in each task domain.</figcaption>
+  <figcaption>Statistics of checkpoints and prompts across seven task domains.</figcaption>
 </figure>
 
-## What we evaluated
+## Evaluated Methods
 
-We ran ten methods from three families, plus our own baseline:
+We evaluate ten recent representative parameter generation baselines, along with our proposed method LPG, and categorize them into three paradigms.
 
-- **Diffusion-based:** P-Diff, RPG, D2NWG, TINA, LoRAGen
-- **Hypernetwork-based:** SANE, HyperTransformer, DnD, T2L
-- **LLM-conditioned:** NeuroGen
+- **Diffusion-based** methods generate weights through iterative denoising, including P-Diff, RPG, D2NWG, TINA, and LoRAGen.
+- **Hypernetwork-based** methods generate weights in a single forward pass, including SANE, HyperTransformer, DnD, and T2L.
+- **LLM-conditioned** methods use language-model representations as conditioning inputs, represented by NeuroGen.
 
-Every number is a mean and standard deviation over 5 training seeds and 10 generations per seed.
+## Findings
 
-## What we found
-
-**Larger targets and mixed layer types are where methods break.** On targets below 0.3M parameters most methods generate weights close to the trained models. At MobileNetV3 (4.2M) five of the methods fall to near-random accuracy, and on TinyImageNet targets of 11M to 28M parameters only RPG still produces usable weights. Size is not the only factor: BERT-tiny (3.2M) and MobileNetV3 (4.2M) are close in size, yet SANE reaches 78.12% on the first and 11.72% on the second. MobileNetV3 mixes depthwise convolutions with BatchNorm statistics, and a generator that normalizes every value the same way does not recover them.
+**Target model size.** Performance gaps increase as target models grow larger, and architectures with mixed layer types show even larger gaps, with several examined methods reaching near-random performance. On targets below 0.3M parameters, most methods generate usable weights close to the trained models. At MobileNetV3 with 4.2M parameters, P-Diff, D2NWG, TINA, SANE, and NeuroGen collapse to near-random accuracy. On the TinyImageNet targets with 11M to 28M parameters, RPG is the only method that produces usable weights, and a large gap to the trained models remains.
 
 <table class="post-table">
   <thead><tr><th>Top-1 accuracy (%)</th><th>CIFAR-10, MobileNetV3 (4.2M)</th><th>TinyImageNet, ResNet-18 (11.3M)</th></tr></thead>
@@ -88,33 +82,33 @@ Every number is a mean and standard deviation over 5 training seeds and 10 gener
   </tbody>
 </table>
 
-**Segmentation and reinforcement learning are sensitive to small weight errors.** On VOC2012 every method except RPG collapses on SegFormer and FCN, and all of them fail on DeepLabV3. RPG keeps 62.32% of the trained performance on SegFormer, against 87.34% on a classifier of similar size. In reinforcement learning, generated PPO policies stay close to the trained ones, while generated DQN policies do not match the trained policy with any method: a small error in the Q-values changes which action ranks first.
+**Task.** Compared with image classification, text classification, and LoRA adaptation, the evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection. On VOC2012, every method except RPG collapses on SegFormer and FCN, and all methods fail on DeepLabV3. Generated PPO policies remain close to the trained baselines, whereas DQN shows much larger performance gaps and all methods fail to match the trained policies.
 
-**LoRA adapters are easier to generate, and the training objective matters.** At comparable parameter counts, generated LoRA adapters come much closer to trained ones than generated full networks do. T2L reaches 57.83% on GSM8K with Llama against 59.07% trained, and LoRAGen reaches 78.27% with Qwen3 against 77.98% trained. Both avoid reconstructing the factors A and B separately: LoRAGen supervises the full update &Delta;W = BA, and T2L trains with the downstream task loss.
+**Training objective.** Better training objectives improve LoRA generation. Reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately, while direct optimization of the downstream task loss provides another effective training objective. T2L reaches 57.83% on GSM8K with Llama against 59.07% trained, and LoRAGen reaches 78.27% on GSM8K with Qwen3 against 77.98% trained.
 
-## Cost of generating one adapter
+## Efficiency
 
 <figure class="post-fig narrow">
   <img src="/images/blog/paragen-bench/efficiency.png" alt="Efficiency comparison on Qwen3-1.7B LoRA adaptation">
-  <figcaption>FLOPs, latency and throughput for generating one Qwen3-1.7B LoRA adapter (log scale).</figcaption>
+  <figcaption>Efficiency comparison on Qwen3-1.7B LoRA adaptation.</figcaption>
 </figure>
 
-Diffusion-based methods are competitive in accuracy but pay for iterative denoising: TINA needs 80.7K GFLOPs per adapter and produces 0.04 adapters per second. Methods that generate in a single forward pass sit around 180 to 230 GFLOPs and 14 to 16 adapters per second.
+Diffusion-based methods remain competitive in accuracy but cost far more compute per generation. TINA reaches the highest compute at 80.7K GFLOPs and the lowest throughput at 0.04 gen/s. In contrast, hypernetwork-based and LLM-conditioned methods avoid iterative denoising entirely and produce weights in a single forward pass.
 
-## LPG: a simple reference baseline
+## Proposed Baseline: LPG
 
-We also propose **LLM-instructed parameter generation (LPG)**, a two-stage baseline. Stage 1 trains a VAE over weights that are tokenized layer by layer, with positional embeddings for layer, module, tensor and chunk. Stage 2 freezes the VAE decoder and an LLM, and trains only a small MLP that maps the LLM's embedding of the prompt into the VAE latent space.
+We propose LLM-instructed parameter generation (LPG), a simple yet effective two-stage baseline. In the first stage, LPG trains a variational autoencoder over structure-aware tokenized weight sequences. In the second stage, a lightweight MLP projector is trained to map prompt embeddings extracted from a frozen LLM into the VAE latent space. LPG achieves performance comparable to existing generation methods and serves as a reference baseline for future work on ParaGen-Bench.
 
 <figure class="post-fig narrow">
   <img src="/images/blog/paragen-bench/ablation.png" alt="Ablation study of LPG">
-  <figcaption>Removing per-layer tokenization, the padding mask, or the BatchNorm transform from LPG.</figcaption>
+  <figcaption>Ablation study of our proposed LPG.</figcaption>
 </figure>
 
-Per-layer tokenization matters most: without it, MobileNetV3 on CIFAR-10 drops from 93.24% to 10.00%. LPG is comparable to existing methods on small and mid-sized targets, and like most of them it does not scale to the TinyImageNet and VOC2012 targets.
+Removing per-layer tokenization causes the largest drops, with MobileNetV3 on CIFAR-10 falling from 93.24% to 10.00%, confirming that preserving layer structure is critical for architectures with heterogeneous layers.
 
-## Limitations
+## Limitations and Future Directions
 
-The benchmark does not cover specialized domains such as finance, law and healthcare. Full-parameter generation for billion-scale models was not evaluated. Robustness to noisy, ambiguous or adversarial prompts is not studied.
+ParaGen-Bench does not include several specialized domains such as finance, law, and healthcare. We have not evaluated full-parameter generation for billion-scale models. Robustness to noisy, ambiguous, or adversarial instructions remains underexplored. Future exploration should include more domain-specific tasks, develop more effective and efficient training strategies for parameter generation, and strengthen the robustness of conditional parameter generation.
 
 ## Citation
 
