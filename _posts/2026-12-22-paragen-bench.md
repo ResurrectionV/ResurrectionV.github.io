@@ -101,19 +101,23 @@ Image and text classification: Top-1 accuracy (%). Image segmentation: mean IoU 
 })();
 </script>
 
-<figure class="post-fig">
-  <img src="/images/blog/paragen-bench/overview.png" alt="Overview of ParaGen-Bench">
-  <figcaption>Overview of our proposed benchmark ParaGen-Bench.</figcaption>
-</figure>
-
 <div class="proj-banner"><h1 class="title is-1 proj-name">ParaGen-Bench Dataset</h1></div>
 
 ParaGen-Bench comprises 44,000 trained checkpoints spanning 41 architectures and 29 datasets across seven task domains: image classification, text classification, image segmentation, reinforcement learning, and LoRA adaptation including mathematical reasoning, code generation, and multimodal understanding. Each checkpoint is paired with 50 paraphrased natural-language prompts and structured metadata capturing training trajectories and hyperparameters. This broad coverage enables direct comparison of different methods under the same target models and downstream evaluation.
 
 <figure class="post-fig">
+  <img src="/images/blog/paragen-bench/overview.png" alt="Overview of ParaGen-Bench">
+  <figcaption>Overview of our proposed benchmark ParaGen-Bench.</figcaption>
+</figure>
+
+**Construction pipeline.** For each architecture&ndash;dataset pair, we first initialize the corresponding metadata entry with the dataset, target architecture, and training configuration. We then train the target model to convergence and continue optimization from the converged checkpoint using a new optimizer and a learning rate selected for that pair. During collection, we record the training hyperparameters, loss and validation trajectories, downstream performance, and parameter statistics for each checkpoint. We collect 200 consecutive checkpoints for image classification, text classification, and image segmentation, and 100 checkpoints for mathematical reasoning, code generation, multimodal understanding, and reinforcement learning. Each architecture&ndash;dataset pair is then annotated with a prompt set.
+
+<figure class="post-fig">
   <img src="/images/blog/paragen-bench/pipeline.png" alt="Construction pipeline of ParaGen-Bench">
   <figcaption>Overview of the construction pipeline and examples.</figcaption>
 </figure>
+
+**Data analysis.** The benchmark contains 10,000 (22.7%) checkpoints for image classification, 14,000 (31.8%) for text classification, 7,000 (15.9%) for image segmentation, 2,400 (5.5%) for mathematical reasoning, 8,400 (19.1%) for code generation, 1,600 (3.6%) for multimodal understanding, and 600 (1.4%) for reinforcement learning. The corresponding prompt annotations are 2,500 (17.5%), 3,500 (24.6%), 1,750 (12.3%), 1,200 (8.4%), 4,200 (29.5%), 800 (5.6%), and 300 (2.1%), respectively. Each architecture&ndash;dataset pair is associated with 50 natural-language prompts, resulting in 14,250 prompt annotations across 285 architecture&ndash;dataset pairs.
 
 <figure class="post-fig narrow">
   <img src="/images/blog/paragen-bench/statistics.png" alt="Checkpoint and prompt statistics">
