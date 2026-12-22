@@ -15,6 +15,7 @@ authors:
     aff: 1
     url: "https://resurrectionv.github.io/"
   - name: "Zhou Yu"
+    url: "https://www.cs.columbia.edu/~zhouyu/"
     aff: 2
   - name: "Yusen Zhang"
     aff: 2
