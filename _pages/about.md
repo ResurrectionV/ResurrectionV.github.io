@@ -28,6 +28,17 @@ redirect_from:
   .sel-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .sel-badge { position: absolute; top: 0; left: 0; background: #1f6fd0; color: #fff; font-size: 0.68em; font-weight: bold; padding: 0.15em 0.55em; border-radius: 5px 0 5px 0; }
   .sel-text { flex: 1; line-height: 1.45; }
+  .ov-flow { display: flex; align-items: stretch; gap: 0.5em; margin: 0.6em 0 0.4em 0; }
+  .ov-card { flex: 1 1 0; display: flex; flex-direction: column; border: 1px solid rgba(128,128,128,0.35); border-radius: 8px; padding: 0.6em 0.7em 0.7em 0.7em; text-decoration: none !important; color: inherit; background: #fff; transition: border-color .15s, box-shadow .15s; }
+  .ov-card:hover { border-color: #1f6fd0; box-shadow: 0 2px 10px rgba(31,111,208,0.18); }
+  .ov-step { font-size: 0.72em; font-weight: bold; letter-spacing: 0.05em; text-transform: uppercase; color: #1f6fd0; }
+  .ov-img { display: block; aspect-ratio: 16 / 9; margin: 0.4em 0; overflow: hidden; }
+  .ov-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .ov-name { font-weight: bold; font-size: 0.95em; line-height: 1.25; color: #222; }
+  .ov-q { font-size: 0.82em; line-height: 1.3; color: #555; margin-top: 0.2em; }
+  .ov-arrow { align-self: center; font-size: 1.6em; color: #1f6fd0; flex: 0 0 auto; }
+  .ov-more { margin: 0.5em 0 1.2em 0; }
+  @media (max-width: 700px) { .ov-flow { flex-direction: column; } .ov-arrow { transform: rotate(90deg); } }
   .sel-btn { display: inline-block; font-size: 0.8em; padding: 0.1em 0.7em; margin: 0.35em 0.4em 0 0; border: 1px solid #1f6fd0; border-radius: 4px; color: #1f6fd0; text-decoration: none; }
   .sel-btn:hover { background: #1f6fd0; color: #fff; text-decoration: none; }
   @media (max-width: 600px) { .sel-row { flex-direction: column; align-items: stretch; } .sel-img { flex: none; } }
@@ -62,10 +73,29 @@ Research Overview
 ======
 {: #overview}
 
-My recent work studies **neural network parameter generation**: producing the trained weights of a target network through a learned generator instead of a separate optimization process for every new task. Three works follow one line. [ParaGen-Bench](/blog/paragen-bench/) builds a unified benchmark that makes existing methods comparable. [STAGE](/blog/stage/) scales LoRA generation with banks of up to 100,000 fitted adapters. [LoRA Parameter Generation: What Works and What Comes Next](/blog/lora-generation/) analyzes what current methods can achieve and where they fall short.
-{: .about-text}
-
-<a class="sel-btn" href="/blog/research-overview/">Read the full story</a>
+<div class="ov-flow">
+  <a class="ov-card" href="/blog/paragen-bench/">
+    <span class="ov-step">1 &middot; Benchmark</span>
+    <span class="ov-img"><img src="/images/selected/paragen-bench-overview.png" alt="ParaGen-Bench"></span>
+    <span class="ov-name">ParaGen-Bench</span>
+    <span class="ov-q">Are existing methods comparable?</span>
+  </a>
+  <span class="ov-arrow">&rarr;</span>
+  <a class="ov-card" href="/blog/stage/">
+    <span class="ov-step">2 &middot; Scaling</span>
+    <span class="ov-img"><img src="/images/selected/stage-pipeline.png" alt="STAGE"></span>
+    <span class="ov-name">STAGE</span>
+    <span class="ov-q">How to scale LoRA generation?</span>
+  </a>
+  <span class="ov-arrow">&rarr;</span>
+  <a class="ov-card" href="/blog/lora-generation/">
+    <span class="ov-step">3 &middot; Analysis</span>
+    <span class="ov-img"><img src="/images/selected/lora-generation-density.png" alt="LoRA Parameter Generation"></span>
+    <span class="ov-name">What Works and What Comes Next</span>
+    <span class="ov-q">What can current methods achieve?</span>
+  </a>
+</div>
+<div class="ov-more"><a class="sel-btn" href="/blog/research-overview/">Neural Network Parameter Generation: read the full story &rarr;</a></div>
 
 Selected Work
 ======
