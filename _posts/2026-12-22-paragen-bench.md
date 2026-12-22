@@ -20,13 +20,7 @@ teaser: /images/selected/paragen-bench-overview.png
   .post-fig img { max-width: 100%; background: #fff; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; padding: 8px; box-sizing: border-box; }
   .post-fig.narrow img { max-width: 72%; }
   .post-fig figcaption { font-size: 0.85em; opacity: 0.85; margin-top: 0.4em; }
-  .post-table { font-size: 0.9em; margin: 1em auto 1.4em auto; display: table; width: auto; }
-  .post-table th, .post-table td { padding: 0.3em 0.9em; text-align: right; }
-  .post-table thead, .post-table thead tr, .post-table thead th { background: transparent !important; color: inherit !important; }
-  .post-table th { border-bottom: 2px solid rgba(128,128,128,0.6); }
-  .post-table td { border-bottom: 1px solid rgba(128,128,128,0.25); }
   .pagination { display: none; }
-  .post-table th:first-child, .post-table td:first-child { text-align: left; }
   @media (max-width: 600px) { .post-fig.narrow img { max-width: 100%; } }
 </style>
 
@@ -50,10 +44,6 @@ ParaGen-Bench comprises 44,000 trained checkpoints spanning 41 architectures and
   <figcaption>Overview of the construction pipeline and examples.</figcaption>
 </figure>
 
-For each architecture&ndash;dataset pair, we first initialize the corresponding metadata entry with the dataset, target architecture, and training configuration. We then train the target model to convergence and continue optimization from the converged checkpoint using a new optimizer and a learning rate selected for that pair. During collection, we record the training hyperparameters, loss and validation trajectories, downstream performance, and parameter statistics for each checkpoint. We collect 200 consecutive checkpoints for image classification, text classification, and image segmentation, and 100 checkpoints for mathematical reasoning, code generation, multimodal understanding, and reinforcement learning.
-
-We perform quality control on both checkpoint pools and prompt annotations. We require the standard deviation of the downstream performance within each collected checkpoint pool to remain below two percentage points of the task metric. For prompts, we remove near-duplicate instructions and randomly sample 10 prompts from each architecture&ndash;dataset pair for human verification.
-
 <figure class="post-fig narrow">
   <img src="/images/blog/paragen-bench/statistics.png" alt="Checkpoint and prompt statistics">
   <figcaption>Statistics of checkpoints and prompts across seven task domains.</figcaption>
@@ -63,24 +53,18 @@ We perform quality control on both checkpoint pools and prompt annotations. We r
 
 We evaluate ten recent representative parameter generation baselines, along with our proposed method LPG, and categorize them into three paradigms.
 
-- **Diffusion-based** methods generate weights through iterative denoising, including P-Diff, RPG, D2NWG, TINA, and LoRAGen.
-- **Hypernetwork-based** methods generate weights in a single forward pass, including SANE, HyperTransformer, DnD, and T2L.
-- **LLM-conditioned** methods use language-model representations as conditioning inputs, represented by NeuroGen.
+- **Diffusion-based** methods generate weights through iterative denoising, including P-Diff (<a href="https://arxiv.org/abs/2402.13144">Wang et al., 2024</a>), RPG (<a href="https://openreview.net/forum?id=65llKR17s4">Wang et al., 2025b</a>), D2NWG (<a href="https://arxiv.org/abs/2402.18153">Soro et al., 2025</a>), TINA (<a href="https://openreview.net/forum?id=Sg4OTjUPgB">Li et al., 2025</a>), and LoRAGen (<a href="https://openreview.net/forum?id=mrafO7aTYj">Huang et al., 2026</a>).
+- **Hypernetwork-based** methods generate weights in a single forward pass, including SANE (<a href="https://arxiv.org/abs/2406.09997">Sch&uuml;rholt et al., 2024</a>), HyperTransformer (<a href="https://arxiv.org/abs/2201.04182">Zhmoginov et al., 2022</a>), DnD (<a href="https://openreview.net/forum?id=fTkBZLxBzV">Liang et al., 2025</a>), and T2L (<a href="https://openreview.net/forum?id=zWskCdu3QA">Charakorn et al., 2025</a>).
+- **LLM-conditioned** methods use language-model representations as conditioning inputs, represented by NeuroGen (<a href="https://arxiv.org/abs/2505.12470">Wang et al., 2025a</a>).
 
 ## Findings
 
 **Target model size.** Performance gaps increase as target models grow larger, and architectures with mixed layer types show even larger gaps, with several examined methods reaching near-random performance. On targets below 0.3M parameters, most methods generate usable weights close to the trained models. At MobileNetV3 with 4.2M parameters, P-Diff, D2NWG, TINA, SANE, and NeuroGen collapse to near-random accuracy. On the TinyImageNet targets with 11M to 28M parameters, RPG is the only method that produces usable weights, and a large gap to the trained models remains.
 
-<table class="post-table">
-  <thead><tr><th>Top-1 accuracy (%)</th><th>CIFAR-10, MobileNetV3 (4.2M)</th><th>TinyImageNet, ResNet-18 (11.3M)</th></tr></thead>
-  <tbody>
-    <tr><td>Trained model</td><td>94.38</td><td>49.85</td></tr>
-    <tr><td>RPG</td><td>89.80</td><td>43.99</td></tr>
-    <tr><td>LPG</td><td>90.32</td><td>0.50</td></tr>
-    <tr><td>P-Diff</td><td>10.57</td><td>0.50</td></tr>
-    <tr><td>SANE</td><td>11.72</td><td>0.50</td></tr>
-  </tbody>
-</table>
+<figure class="post-fig">
+  <img src="/images/blog/paragen-bench/table-classification.png" alt="Full parameter generation on image and text classification">
+  <figcaption>Full parameter generation on image and text classification. Top-1 accuracy (%), mean &plusmn; std over 5 training seeds and 10 generations per seed. T1: diffusion-based, T2: hypernetwork-based, T3: LLM-conditioned. n.s.: not scalable. &#10007;: structurally incompatible.</figcaption>
+</figure>
 
 **Task.** Compared with image classification, text classification, and LoRA adaptation, the evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection. On VOC2012, every method except RPG collapses on SegFormer and FCN, and all methods fail on DeepLabV3. Generated PPO policies remain close to the trained baselines, whereas DQN shows much larger performance gaps and all methods fail to match the trained policies.
 
