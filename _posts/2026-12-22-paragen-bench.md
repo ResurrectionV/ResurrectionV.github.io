@@ -68,7 +68,24 @@ We evaluate ten recent representative parameter generation baselines, along with
 
 **Task.** Compared with image classification, text classification, and LoRA adaptation, the evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection. On VOC2012, every method except RPG collapses on SegFormer and FCN, and all methods fail on DeepLabV3. Generated PPO policies remain close to the trained baselines, whereas DQN shows much larger performance gaps and all methods fail to match the trained policies.
 
+<figure class="post-fig">
+  <img src="/images/blog/paragen-bench/table-segmentation.png" alt="Parameter generation on image segmentation">
+  <figcaption>Parameter generation on image segmentation. Mean IoU (%), mean &plusmn; std over 5 training seeds and 10 generations per seed.</figcaption>
+</figure>
+
 **Training objective.** Better training objectives improve LoRA generation. Reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately, while direct optimization of the downstream task loss provides another effective training objective. T2L reaches 57.83% on GSM8K with Llama against 59.07% trained, and LoRAGen reaches 78.27% on GSM8K with Qwen3 against 77.98% trained.
+
+<figure class="post-fig">
+  <img src="/images/blog/paragen-bench/table-lora-rl.png" alt="Parameter generation on LoRA adaptation and reinforcement learning">
+  <figcaption>Parameter generation on LoRA adaptation and reinforcement learning. Math (GSM8K) and coding (HumanEval) report Pass@1 (%). Multimodal understanding (ScienceQA, MMMU) reports accuracy (%). RL reports mean episodic return.</figcaption>
+</figure>
+
+**Cross-task generalization.** RPG, TINA, and LPG perform well on both seen and unseen tasks on CIFAR-10 Binary Subset. In contrast, on both seen and unseen tasks, most methods perform close to the chance level of 50% on CIFAR-10 Binary Pairs and 10% on Mini-ImageNet 10-way. These results suggest that parameter generation methods generalize across tasks only when the generation target has fewer parameters and the conditioning is dense.
+
+<figure class="post-fig">
+  <img src="/images/blog/paragen-bench/table-cross-task.png" alt="Cross-task generalization">
+  <figcaption>Cross-task generalization on CIFAR-10 Binary Pairs, Mini-ImageNet 10-way, and CIFAR-10 Binary Subset. Top-1 accuracy (%) averaged over 10 sampled weights and 3 random seeds.</figcaption>
+</figure>
 
 ## Efficiency
 
