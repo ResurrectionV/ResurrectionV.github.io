@@ -5,6 +5,9 @@ category: conferences
 date: 2027-04-02
 authors: '<strong>Chenjia Li</strong>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang'
 venue_short: "ICLR 2027"
+paperurl: "https://arxiv.org/abs/2612.31592"
+arxivurl: "https://arxiv.org/abs/2612.31592"
+bibtexurl: "https://arxiv.org/bibtex/2612.31592"
 codeurl: "https://github.com/ResurrectionV/ParaGen-Bench"
 dataurl: "https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench"
 ---

@@ -25,8 +25,8 @@ redirect_from:
   .news-list li > span + span, .exp-list li > span + span { flex: 1; }
   .news-list { max-height: 300px; overflow-y: scroll; padding-right: 0.5em; }
   .sel-row { display: flex; gap: 1.2em; align-items: center; margin: 0 0 1.4em 0; }
-  .sel-img { flex: 0 0 30%; position: relative; background: #fff; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; padding: 1.7em 6px 6px 6px; box-sizing: border-box; overflow: hidden; }
-  .sel-img img { width: 100%; height: auto; display: block; }
+  .sel-img { flex: 0 0 30%; position: relative; background: #fff; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; aspect-ratio: 16 / 9; overflow: hidden; }
+  .sel-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .sel-badge { position: absolute; top: 0; left: 0; background: #1f6fd0; color: #fff; font-size: 0.68em; font-weight: bold; padding: 0.15em 0.55em; border-radius: 5px 0 5px 0; }
   .sel-text { flex: 1; line-height: 1.45; }
   .sel-btn { display: inline-block; font-size: 0.8em; padding: 0.1em 0.7em; margin: 0.35em 0.4em 0 0; border: 1px solid #1f6fd0; border-radius: 4px; color: #1f6fd0; text-decoration: none; }
@@ -66,10 +66,10 @@ Selected Work
 <div class="sel-row">
   <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/paragen-bench-overview.png" alt="ParaGen-Bench overview"></div>
   <div class="sel-text">
-    <span class="pub-title">ParaGen-Bench: A Benchmark for Neural Network Parameter Generation</span><br>
+    <a class="pub-title" href="https://arxiv.org/abs/2612.31592">ParaGen-Bench: A Benchmark for Neural Network Parameter Generation</a><br>
     <span class="pub-meta"><strong>Chenjia Li</strong>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</span><br>
     <span class="pub-meta"><em>ICLR 2027</em></span><br>
-    <a class="sel-btn" href="https://github.com/ResurrectionV/ParaGen-Bench">Code</a><a class="sel-btn" href="https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench">Data</a>
+    <a class="sel-btn" href="https://arxiv.org/abs/2612.31592">Paper</a><a class="sel-btn" href="https://github.com/ResurrectionV/ParaGen-Bench">Code</a><a class="sel-btn" href="https://huggingface.co/datasets/AnonymousAuthorEE33/ParaGen-Bench">Data</a>
   </div>
 </div>
 
@@ -79,6 +79,16 @@ Selected Work
     <span class="pub-title">STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples</span><br>
     <span class="pub-meta">Md Sajid Ahmed*, <strong>Chenjia Li</strong>*, Jiaqi Wang, Ruiquan Huang</span><br>
     <span class="pub-meta"><em>ICLR 2027</em> &middot; * Equal contribution</span>
+  </div>
+</div>
+
+<div class="sel-row">
+  <div class="sel-img"><span class="sel-badge">Under review</span><img src="/images/selected/lora-generation.png" alt="Effect of conditioning inputs on unseen-task performance"></div>
+  <div class="sel-text">
+    <a class="pub-title" href="https://arxiv.org/abs/2612.32552">LoRA Parameter Generation: What Works and What Comes Next</a><br>
+    <span class="pub-meta"><strong>Chenjia Li</strong>, Zhou Yu, Yusen Zhang, Jiaqi Wang</span><br>
+    <span class="pub-meta"><em>Under review</em></span><br>
+    <a class="sel-btn" href="https://arxiv.org/abs/2612.32552">Paper</a><a class="sel-btn" href="https://github.com/ResurrectionV/LoRAGenAnalysis">Code</a>
   </div>
 </div>
 

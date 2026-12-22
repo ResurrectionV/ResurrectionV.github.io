@@ -1,0 +1,12 @@
+---
+title: "LoRA Parameter Generation: What Works and What Comes Next"
+collection: publications
+category: preprints
+date: 2026-12-19
+authors: '<strong>Chenjia Li</strong>, Zhou Yu, Yusen Zhang, Jiaqi Wang'
+venue_short: "Under review"
+paperurl: "https://arxiv.org/abs/2612.32552"
+arxivurl: "https://arxiv.org/abs/2612.32552"
+codeurl: "https://github.com/ResurrectionV/LoRAGenAnalysis"
+bibtexurl: "https://arxiv.org/bibtex/2612.32552"
+---
