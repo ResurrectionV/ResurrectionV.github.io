@@ -64,7 +64,7 @@ Selected Work
 {: #selected}
 
 <div class="sel-row">
-  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/paragen-bench.png" alt="ParaGen-Bench overview"></div>
+  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/paragen-bench-overview.png" alt="ParaGen-Bench overview"></div>
   <div class="sel-text">
     <span class="pub-title">ParaGen-Bench: A Benchmark for Neural Network Parameter Generation</span><br>
     <span class="pub-meta"><strong>Chenjia Li</strong>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</span><br>
@@ -74,7 +74,7 @@ Selected Work
 </div>
 
 <div class="sel-row">
-  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/stage.png" alt="STAGE four-step pipeline"></div>
+  <div class="sel-img"><span class="sel-badge">ICLR 2027</span><img src="/images/selected/stage-pipeline.png" alt="STAGE four-step pipeline"></div>
   <div class="sel-text">
     <span class="pub-title">STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples</span><br>
     <span class="pub-meta">Md Sajid Ahmed*, <strong>Chenjia Li</strong>*, Jiaqi Wang, Ruiquan Huang</span><br>
