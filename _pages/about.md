@@ -95,7 +95,7 @@ Research Overview
     <span class="ov-q">What can current methods achieve?</span>
   </a>
 </div>
-<div class="ov-more"><a class="sel-btn" href="/blog/research-overview/">Neural Network Parameter Generation: read the full story &rarr;</a></div>
+<div class="ov-more"><a class="sel-btn" href="/blog/parameter-generation/">Neural Network Parameter Generation: read the full story &rarr;</a></div>
 
 Selected Work
 ======

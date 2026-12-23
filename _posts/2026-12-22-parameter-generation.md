@@ -1,13 +1,15 @@
 ---
 title: "Neural Network Parameter Generation: From a Unified Benchmark to Scaled LoRA Generation"
 date: 2026-12-22 12:00:00 -0600
-permalink: /blog/research-overview/
+permalink: /blog/parameter-generation/
+redirect_from:
+  - /blog/research-overview/
 blog: true
 excerpt: "How three works connect: a unified benchmark for parameter generation, scaling LoRA generation with large adapter banks, and an analysis of what works and what comes next."
 teaser: /images/selected/paragen-bench-overview.png
 layout: project
 subtitle: "Neural Network Parameter Generation: From a Unified Benchmark to Scaled LoRA Generation, and What Comes Next"
-nav_title: "Research Overview"
+nav_title: "Parameter Generation"
 authors:
   - name: "Chenjia Li"
     url: "https://resurrectionv.github.io/"
