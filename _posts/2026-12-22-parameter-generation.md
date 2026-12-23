@@ -47,10 +47,11 @@ Neural network parameter generation is a paradigm of producing the trained weigh
 This page connects three of our works on this question. We first build a benchmark that makes existing methods comparable. We then study how to scale LoRA generation with large banks of fitted adapters. Finally, we analyze what current LoRA generation methods can already achieve and what comes next.
 
 <div class="series">
-  <a href="/blog/paragen-bench/"><span class="step">Step 1 &middot; Benchmark</span><span class="name">ParaGen-Bench</span><span class="desc">A benchmark for neural network parameter generation.</span></a>
-  <a href="/blog/stage/"><span class="step">Step 2 &middot; Scaling</span><span class="name">STAGE</span><span class="desc">Scaling task-specific LoRA generation from few-shot examples.</span></a>
-  <a href="/blog/lora-generation/"><span class="step">Step 3 &middot; Analysis</span><span class="name">LoRA Parameter Generation</span><span class="desc">What works and what comes next.</span></a>
+  <a href="/blog/paragen-bench/"><span class="step">Step 1 &middot; Benchmark</span><span class="name">ParaGen-Bench</span><span class="desc">A benchmark for neural network parameter generation.</span><span class="authors"><b>Chenjia Li</b>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</span><span class="venue">ICLR 2027</span></a>
+  <a href="/blog/stage/"><span class="step">Step 2 &middot; Scaling</span><span class="name">STAGE</span><span class="desc">Scaling task-specific LoRA generation from few-shot examples.</span><span class="authors">Md Sajid Ahmed*, <b>Chenjia Li</b>*, Jiaqi Wang, Ruiquan Huang</span><span class="venue">ICLR 2027</span></a>
+  <a href="/blog/lora-generation/"><span class="step">Step 3 &middot; Analysis</span><span class="name">LoRA Parameter Generation</span><span class="desc">What works and what comes next.</span><span class="authors"><b>Chenjia Li</b>, Zhou Yu, Yusen Zhang, Jiaqi Wang</span><span class="venue review">Under review</span></a>
 </div>
+<p class="series-note">* Equal contribution</p>
 
 ## Step 1: A Unified Benchmark
 
@@ -68,12 +69,6 @@ We evaluate ten representative methods and identify three main findings.
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/paragen-bench/">Read more about ParaGen-Bench</a></div>
 
-<div class="paper-ref">
-  <a class="paper-title" href="https://arxiv.org/abs/2612.31592">ParaGen-Bench: A Benchmark for Neural Network Parameter Generation</a>
-  <span class="paper-authors"><b>Chenjia Li</b>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</span>
-  <span class="paper-venue">ICLR 2027</span>
-</div>
-
 ## Step 2: Scaling LoRA Generation
 
 The benchmark shows that gaps remain between generated and trained LoRA adapters. This leads to the next question: can previously optimized task adapters serve as supervision for generating a new adapter, and how does generation change as this supervision grows?
@@ -85,12 +80,6 @@ We introduce <a href="/blog/stage/">STAGE</a>, a conditional Flow Matching frame
 At a fixed generation budget, support-selected accuracy increases from the 1K to the 100K bank in all six dataset-backbone settings. These findings suggest that fitted adapters can serve as reusable training data, and that larger banks improve generation quality at a fixed inference budget.
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/stage/">Read more about STAGE</a></div>
-
-<div class="paper-ref">
-  <a class="paper-title" href="https://arxiv.org/abs/2612.32024">STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples</a>
-  <span class="paper-authors">Md Sajid Ahmed*, <b>Chenjia Li</b>*, Jiaqi Wang, Ruiquan Huang</span>
-  <span class="paper-venue">ICLR 2027</span><span class="note"> &middot; * Equal contribution</span>
-</div>
 
 ## Step 3: What Works and What Comes Next
 
@@ -104,12 +93,10 @@ With a benchmark and a way to scale, we step back and ask what existing LoRA gen
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/lora-generation/">Read more about the analysis</a></div>
 
-<div class="paper-ref">
-  <a class="paper-title" href="https://arxiv.org/abs/2612.32552">LoRA Parameter Generation: What Works and What Comes Next</a>
-  <span class="paper-authors"><b>Chenjia Li</b>, Zhou Yu, Yusen Zhang, Jiaqi Wang</span>
-  <span class="paper-venue" style="color:#4a4a4a">Under review</span>
-</div>
-
 ## Summary
 
 The three works follow one line. ParaGen-Bench makes parameter generation methods comparable and shows where the gaps are. STAGE shows that scaling task&ndash;adapter supervision is a promising direction for closing them. The analysis clarifies what existing LoRA generation methods can achieve, and points future research to generalization to unseen tasks and to evaluation dimensions beyond downstream task performance, such as task-condition following.
+
+## Acknowledgement
+
+Thanks to all co-authors for their contributions: <a href="https://sajidahmed12.github.io/">Md Sajid Ahmed</a>, <a href="https://jackqqwang.github.io/">Jiaqi Wang</a>, <a href="https://yuszh.com/">Yusen Zhang</a>, <a href="https://ruiquan5514.github.io/">Ruiquan Huang</a>, <a href="https://lixi1994.github.io/">Xi Li</a>, and <a href="https://www.cs.columbia.edu/~zhouyu/">Zhou Yu</a>.
