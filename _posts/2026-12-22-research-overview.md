@@ -6,13 +6,13 @@ blog: true
 excerpt: "How three works connect: a unified benchmark for parameter generation, scaling LoRA generation with large adapter banks, and an analysis of what works and what comes next."
 teaser: /images/selected/paragen-bench-overview.png
 layout: project
-proj_name: "Research Overview"
 subtitle: "Neural Network Parameter Generation: From a Unified Benchmark to Scaled LoRA Generation, and What Comes Next"
 nav_title: "Research Overview"
 authors:
   - name: "Chenjia Li"
     url: "https://resurrectionv.github.io/"
-affiliation: "Rider Lab, Auburn University"
+affiliation: "RIDER Lab, Department of Computer Science and Software Engineering, Auburn University"
+show_date: true
 use_carousel: true
 car_paragen:
   - img: "/images/blog/paragen-bench/overview.png"
@@ -66,6 +66,12 @@ We evaluate ten representative methods and identify three main findings.
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/paragen-bench/">Read more about ParaGen-Bench</a></div>
 
+<div class="paper-ref">
+  <a class="paper-title" href="https://arxiv.org/abs/2612.31592">ParaGen-Bench: A Benchmark for Neural Network Parameter Generation</a>
+  <span class="paper-authors"><b>Chenjia Li</b>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</span>
+  <span class="paper-venue">ICLR 2027</span>
+</div>
+
 ## Step 2: Scaling LoRA Generation
 
 The benchmark shows that gaps remain between generated and trained LoRA adapters. This leads to the next question: can previously optimized task adapters serve as supervision for generating a new adapter, and how does generation change as this supervision grows?
@@ -78,6 +84,12 @@ At a fixed generation budget, support-selected accuracy increases from the 1K to
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/stage/">Read more about STAGE</a></div>
 
+<div class="paper-ref">
+  <a class="paper-title" href="https://arxiv.org/abs/2612.32024">STAGE: Scaling Task-Specific LoRA Generation from Few-Shot Examples</a>
+  <span class="paper-authors">Md Sajid Ahmed*, <b>Chenjia Li</b>*, Jiaqi Wang, Ruiquan Huang</span>
+  <span class="paper-venue">ICLR 2027</span><span class="note"> &middot; * Equal contribution</span>
+</div>
+
 ## Step 3: What Works and What Comes Next
 
 With a benchmark and a way to scale, we step back and ask what existing LoRA generation methods can actually achieve. We systematically investigate **five typical LoRA generation methods** across both task-level and context-level settings, evaluating their performance and efficiency against **five created baselines**.
@@ -89,6 +101,12 @@ With a benchmark and a way to scale, we step back and ask what existing LoRA gen
 {% include proj-carousel.html slides=page.car_analysis %}
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/lora-generation/">Read more about the analysis</a></div>
+
+<div class="paper-ref">
+  <a class="paper-title" href="https://arxiv.org/abs/2612.32552">LoRA Parameter Generation: What Works and What Comes Next</a>
+  <span class="paper-authors"><b>Chenjia Li</b>, Zhou Yu, Yusen Zhang, Jiaqi Wang</span>
+  <span class="paper-venue" style="color:#4a4a4a">Under review</span>
+</div>
 
 ## Summary
 

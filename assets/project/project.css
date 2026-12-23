@@ -50,3 +50,10 @@ html { overflow-x: hidden; }
 .proj-body .proj-banner h1.title { font-family: 'Google Sans', sans-serif; margin: 0; color: #363636; }
 .proj-body p.carousel-caption { text-align: center; }
 .proj-body .results-carousel { margin: 1rem 0 2.2rem 0; }
+
+.proj-body .paper-ref { margin: 1em auto 2em auto; padding: 0.8em 1.1em; border-left: 4px solid #363636; background: #f7f7f7; border-radius: 4px; font-size: 0.95em; line-height: 1.5; }
+.proj-body .paper-ref .paper-title { display: block; font-weight: 600; }
+.proj-body .paper-ref .paper-authors { display: block; color: #4a4a4a; }
+.proj-body .paper-ref .paper-venue { font-weight: 600; color: #f41c1c; }
+.proj-body .paper-ref .note { color: #7a7a7a; }
+.proj-date { color: #7a7a7a; }
