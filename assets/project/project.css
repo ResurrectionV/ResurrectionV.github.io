@@ -43,7 +43,7 @@ body { font-family: 'Noto Sans', sans-serif; }
 .proj-body table.lb-table tr.lb-ref td { background: #f5f5f5; font-style: italic; border-bottom: 1px solid #b5b5b5; }
 .proj-body table.lb-table td.lb-best { font-weight: bold; }
 .lb-type { display: inline-block; font-size: 0.8em; padding: 0.1em 0.6em; border-radius: 999px; color: #fff; }
-.lb-diffusion { background: #3273dc; } .lb-hypernetwork { background: #2e9d6a; } .lb-llm-conditioned { background: #c2571a; }
+.lb-diffusion { background: #3273dc; } .lb-hypernetwork { background: #2e9d6a; } .lb-llm-conditioned { background: #c2571a; } .lb-weight-space-programming { background: #7a5195; }
 .proj-body p.lb-note { font-size: 0.85em; color: #4a4a4a; margin-top: 0.8em; }
 html { overflow-x: hidden; }
 .proj-banner { width: 100vw; margin: 3rem 0 2.5rem calc(50% - 50vw); background: #f5f5f5; padding: 1.5rem 1rem; text-align: center; }
