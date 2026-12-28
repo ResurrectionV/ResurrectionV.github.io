@@ -46,9 +46,9 @@ Neural network parameter generation is a paradigm of producing the trained weigh
 
 This leads us to the following questions about parameter generation and weight space learning.
 
-- Can parameter generative models reach the level that generative models have reached for text and images?
-- Can a LoRA be generated from a natural language description or a few data samples, and turn a large model into a task-specific expert?
-- Can the ability of LLMs be used to understand parameters and the weight space, and make parameters more interpretable?
+- *Can parameter generative models reach the level that generative models have reached for text and images?*
+- *Can a LoRA be generated from a natural language description or a few data samples, and turn a large model into a task-specific expert?*
+- *Can the ability of LLMs be used to understand parameters and the weight space, and make parameters more interpretable?*
 
 To explore these questions, we have carried out several studies. We first build a benchmark that makes existing methods comparable. We then study how to scale LoRA generation with large banks of trained adapters. Finally, we analyze what current LoRA generation methods can already achieve and what comes next.
 
