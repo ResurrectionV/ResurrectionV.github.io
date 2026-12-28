@@ -1,5 +1,5 @@
 ---
-title: "How Far Are We from Generating Neural Network Parameters?"
+title: "Neural Network Parameter Generation: How Far Is AI from Understanding AI?"
 date: 2026-12-22 12:00:00 -0600
 permalink: /blog/parameter-generation/
 redirect_from:
@@ -8,7 +8,7 @@ blog: true
 excerpt: "What a parameter generator should deliver, what existing methods are trained on, and what three studies tell us about how far the field is."
 teaser: /images/selected/paragen-bench-overview.png
 layout: project
-subtitle: "How Far Are We from Generating Neural Network Parameters?"
+subtitle: "Neural Network Parameter Generation: How Far Is AI from Understanding AI?"
 nav_title: "Parameter Generation"
 authors:
   - name: "Chenjia Li"
@@ -43,6 +43,8 @@ car_analysis:
 ## 1. The Question
 
 A trained network is the output of an optimization run. Every new task repeats that run. Neural network parameter generation asks whether the run can be replaced: a generator takes a description of the task, or a few examples, and outputs the weights directly.
+
+To do this, one model has to know what the weights of another model should be for a given task. This is what we mean by AI understanding AI, and parameter generation is a concrete way to measure it.
 
 If this works, a generator should deliver three things.
 
@@ -150,13 +152,15 @@ One factor does improve transfer. When the training tasks are built from combina
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/lora-generation/">Read more about the analysis</a></div>
 
-## 7. How Far Are We?
+## 7. How Far Is AI from Understanding AI?
 
 We return to the three criteria of Section 1.
 
 - **Quality: reached for LoRA adapters on seen tasks, not for full networks.** The gap is largest for segmentation, reinforcement learning, and larger targets.
 - **Cost: reached.** Training one generator on 15 LoRA datasets takes 1.3 to 4.1 GPU-hours, against 11.87 GPU-hours for training one adapter per dataset, and each further adapter costs one generation. Among generators, diffusion-based methods cost far more per generation than single-pass methods.
 - **Generalization: not reached.** Transfer to unseen tasks is limited, and a generator does not always follow the condition it is given.
+
+A generator that understood the task would produce useful weights for tasks it has not seen, and its output would change with the condition. On both tests, current generators fall short. In this sense AI is still far from understanding AI.
 
 These answers point to the following open problems.
 
