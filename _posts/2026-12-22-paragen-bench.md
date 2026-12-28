@@ -62,7 +62,7 @@ Neural network parameter generation is a paradigm of producing the trained weigh
 
 To close this gap, we introduce ParaGen-Bench, the first benchmark for neural network parameter generation, covering **image classification, text classification, image segmentation, reasoning, coding, multimodal understanding, and reinforcement learning**. It comprises **44,000 trained checkpoints** across **41 architectures** and **29 datasets**, each paired with **50 paraphrased prompts** and structured metadata capturing training trajectories and hyperparameters.
 
-We conduct a comprehensive evaluation of ten representative methods spanning three paradigms: **diffusion-based**, **hypernetwork-based**, and **large language model (LLM)-conditioned** approaches. Results show that larger and more structurally complex target models exhibit greater performance gaps, parameter errors cause particularly severe downstream degradation in image segmentation and reinforcement learning, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks. Finally, we propose simple yet effective **LLM-instructed parameter generation (LPG)**, a two-stage baseline that combines structure-aware weight tokenization with prompt-conditioned latent generation.
+We conduct a comprehensive evaluation of eleven representative methods spanning three paradigms: **diffusion-based**, **hypernetwork-based**, and **large language model (LLM)-conditioned** approaches. Results show that larger and more structurally complex target models exhibit greater performance gaps, parameter errors cause particularly severe downstream degradation in image segmentation and reinforcement learning, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks. Finally, we propose simple yet effective **LLM-instructed parameter generation (LPG)**, a two-stage baseline that combines structure-aware weight tokenization with prompt-conditioned latent generation.
 
 ## Leaderboard
 
@@ -128,11 +128,11 @@ ParaGen-Bench comprises 44,000 trained checkpoints spanning 41 architectures and
 
 ## Evaluated Methods
 
-We evaluate ten recent representative parameter generation baselines, along with our proposed method LPG, and categorize them into three paradigms.
+We evaluate ten recent representative parameter generation baselines and one weight-space programming (WSP) baseline with GPT-6 Astra, along with our proposed method LPG, and categorize the eleven baselines into three paradigms.
 
 - **Diffusion-based** methods generate weights through iterative denoising, including P-Diff (<a href="https://arxiv.org/abs/2402.13144">Wang et al., 2024</a>), RPG (<a href="https://openreview.net/forum?id=65llKR17s4">Wang et al., 2025b</a>), D2NWG (<a href="https://arxiv.org/abs/2402.18153">Soro et al., 2025</a>), TINA (<a href="https://openreview.net/forum?id=Sg4OTjUPgB">Li et al., 2025</a>), and LoRAGen (<a href="https://openreview.net/forum?id=mrafO7aTYj">Huang et al., 2026</a>).
 - **Hypernetwork-based** methods generate weights in a single forward pass, including SANE (<a href="https://arxiv.org/abs/2406.09997">Sch&uuml;rholt et al., 2024</a>), HyperTransformer (<a href="https://arxiv.org/abs/2201.04182">Zhmoginov et al., 2022</a>), DnD (<a href="https://openreview.net/forum?id=fTkBZLxBzV">Liang et al., 2025</a>), and T2L (<a href="https://openreview.net/forum?id=zWskCdu3QA">Charakorn et al., 2025</a>).
-- **LLM-conditioned** methods use language-model representations as conditioning inputs, represented by NeuroGen (<a href="https://arxiv.org/abs/2505.12470">Wang et al., 2025a</a>).
+- **LLM-conditioned** methods either use language-model representations as conditioning inputs or use the reasoning capability of LLMs to read and write the target weights directly, including NeuroGen (<a href="https://arxiv.org/abs/2505.12470">Wang et al., 2025a</a>) and WSP (<a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al., 2026</a>).
 
 ## Results on Image and Text Classification
 
