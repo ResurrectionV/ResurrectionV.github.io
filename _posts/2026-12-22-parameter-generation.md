@@ -71,41 +71,66 @@ Existing methods fall into two settings.
 
 ## Step 1: A Unified Benchmark
 
-Many parameter generation methods have been proposed, spanning diffusion-based, hypernetwork-based, and LLM-conditioned approaches. However, the field still lacks a benchmark that enables comprehensive and standardized comparison across existing methods and provides a systematic understanding of the current state of development.
+Recently, a number of surprising and interesting works on parameter generation have appeared, spanning diffusion-based, hypernetwork-based, and LLM-conditioned approaches. But these methods are evaluated on different tasks and trained on different datasets, and each covers only a few domains. It is hard to compare them fairly, or to see what problems current parameter generation methods have.
 
 To close this gap, we introduce <a href="/blog/paragen-bench/">ParaGen-Bench</a>, the first benchmark for neural network parameter generation. It comprises **44,000 trained checkpoints** across **41 architectures** and **29 datasets** in seven task domains, each paired with **50 paraphrased prompts** and structured metadata. This broad coverage enables direct comparison of different methods under the same target models and downstream evaluation.
 
 {% include proj-carousel.html slides=page.car_paragen %}
 
-We evaluate ten representative methods and identify three main findings.
+We evaluate eleven representative methods and identify three main findings.
 
 - **Task perspective.** The evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection.
 - **Training perspective.** Better training objectives improve LoRA generation: reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately.
 - **Target model size perspective.** Performance gaps increase as target models grow larger, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks.
 
+Based on these results, we suggest three directions for future work.
+
+- **Training objectives.** In image segmentation and reinforcement learning, a small error in the generated parameters causes a large drop in task performance. A generator trained only to reconstruct parameters does not see this drop. Training with the downstream task loss is one way to address it.
+- **Generation targets.** For LoRA, the matrices A and B are not unique for the same weight update, and reconstructing the full adaptation matrix works better. Future methods could generate a representation of the update that removes this ambiguity.
+- **Larger target models.** The gap to trained parameters grows with the size of the target model. Closing this gap may require generators that model the layer structure of the target network.
+
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/paragen-bench/">Read more about ParaGen-Bench</a></div>
 
 ## Step 2: Scaling LoRA Generation
 
-The benchmark shows that gaps remain between generated and trained LoRA adapters. This leads to the next question: can previously optimized task adapters serve as supervision for generating a new adapter, and how does generation change as this supervision grows?
+Several recent works generate a LoRA adapter for a new task without per-task training. But these generators are trained on a few hundred checkpoints or about a thousand tasks, and the benchmark shows that gaps remain between generated and trained LoRA adapters. It is unclear whether previously optimized task adapters can serve as supervision at a much larger scale, and how generation changes as this supervision grows.
 
-We introduce <a href="/blog/stage/">STAGE</a>, a conditional Flow Matching framework that generates LoRA adapters directly from support examples without gradient-based adapter fitting at deployment. For image classification, we construct up to **100,000 fitted adapters per dataset-backbone pair**, and compare bank sizes of 1K, 10K, and 100K.
+To study this, we introduce <a href="/blog/stage/">STAGE</a>, a conditional Flow Matching framework that generates LoRA adapters directly from support examples without gradient-based adapter fitting at deployment. For image classification, we construct up to **100,000 fitted adapters per dataset-backbone pair**, and compare bank sizes of 1K, 10K, and 100K.
 
 {% include proj-carousel.html slides=page.car_stage %}
 
-At a fixed generation budget, support-selected accuracy increases from the 1K to the 100K bank in all six dataset-backbone settings. These findings suggest that fitted adapters can serve as reusable training data, and that larger banks improve generation quality at a fixed inference budget.
+We identify three main findings.
+
+- **Scaling perspective.** At a fixed generation budget, support-selected accuracy increases from the 1K to the 100K bank in all six dataset-backbone settings.
+- **Image classification.** With only a few support images, generated adapters improve official-split accuracy over the frozen classifier by up to approximately 13.4 and 9.9 percentage points on CIFAR-100 and Tiny-ImageNet.
+- **Text generation.** A text generator evaluated on 14 language-generation datasets reaches accuracy gains of 31.7 and 21.9 percentage points on e-SNLI and WikiSQL.
+
+Based on these results, we suggest two directions for future work.
+
+- **Larger adapter banks.** Fitted adapters can serve as reusable training data. The largest banks we build have 100K adapters per dataset-backbone pair for image classification and 1K adapters per dataset for text generation. Whether the gain continues beyond these sizes remains open.
+- **Where scaling helps.** The benefit of a larger bank varies with the task and the backbone. Knowing which tasks benefit could guide which adapters to collect.
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/stage/">Read more about STAGE</a></div>
 
 ## Step 3: What Works and What Comes Next
 
-With a benchmark and a way to scale, we step back and ask what existing LoRA generation methods can actually achieve. We systematically investigate **five typical LoRA generation methods** across both task-level and context-level settings, evaluating their performance and efficiency against **five created baselines**.
+LoRA generation has recently emerged as an approach to language model adaptation, producing LoRA adapters in a single forward pass without per-task training. But what existing LoRA generation methods can and cannot achieve is still not well understood.
 
-**What works.** Task- and context-level LoRA generation achieve performance comparable to task-specific SFT on seen tasks and to context distillation at substantially lower adaptation costs.
-
-**What comes next.** Current LoRA generation methods show limited generalization to unseen tasks. Training on more diverse task combinations can improve generalization to unseen tasks. Task-condition following should be taken into consideration when we evaluate LoRA generation.
+We systematically investigate **five typical LoRA generation methods** across both task-level and context-level settings, evaluating their performance and efficiency against **five created baselines**.
 
 {% include proj-carousel.html slides=page.car_analysis %}
+
+We identify four main findings.
+
+- **Seen tasks.** Task- and context-level LoRA generation achieve performance comparable to task-specific SFT on seen tasks and to context distillation at substantially lower adaptation costs.
+- **Unseen tasks.** Current LoRA generation methods show limited generalization to unseen tasks.
+- **Training-task density.** Training on more diverse task combinations can improve generalization to unseen tasks.
+- **Task-condition following.** Task-condition following should be taken into consideration when we evaluate LoRA generation.
+
+Based on these results, we suggest two directions for future work.
+
+- **Generalization to unseen tasks.** Future methods should improve generalization to unseen tasks to reach performance comparable to task-specific SFT.
+- **Evaluation beyond task performance.** LoRA generation methods should also be assessed on other dimensions, such as task-condition following.
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/lora-generation/">Read more about the analysis</a></div>
 
