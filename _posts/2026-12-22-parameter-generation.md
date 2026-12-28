@@ -71,7 +71,7 @@ Existing methods fall into two settings.
 
 ## Step 1: A Unified Benchmark
 
-Recently, a number of surprising and interesting works on parameter generation have appeared, spanning diffusion-based, hypernetwork-based, and LLM-conditioned approaches. But these methods are evaluated on different tasks and trained on different datasets, and each covers only a few domains. It is hard to compare them fairly, or to see what problems current parameter generation methods have.
+Recently, a number of impactful and pioneering works on parameter generation have appeared, spanning diffusion-based, hypernetwork-based, and LLM-conditioned approaches. But these methods are evaluated on different tasks and trained on different datasets, and each covers only a few domains. It is hard to compare them fairly, or to see what problems current parameter generation methods have.
 
 To close this gap, we introduce <a href="/blog/paragen-bench/">ParaGen-Bench</a>, the first benchmark for neural network parameter generation. It comprises **44,000 trained checkpoints** across **41 architectures** and **29 datasets** in seven task domains, each paired with **50 paraphrased prompts** and structured metadata. This broad coverage enables direct comparison of different methods under the same target models and downstream evaluation.
 
