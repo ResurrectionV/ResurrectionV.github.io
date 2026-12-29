@@ -40,8 +40,6 @@ car_analysis:
     caption: "Effect of conditioning inputs on unseen-task performance. Performance on 36 unseen SNI tasks under matched task descriptions, mismatched task descriptions, and random text."
 ---
 
-## Can Model Parameters Be Generated?
-
 Neural network parameter generation is a paradigm of producing the trained weights of a target network through a learned generator. It has emerged as a new direction for acquiring model parameters beyond hand-designed algorithms and backpropagation. Instead of running a separate optimization process for every new task, a generator produces the weights directly from a task description or a few examples.
 
 This leads us to the following questions about parameter generation and weight space learning.
