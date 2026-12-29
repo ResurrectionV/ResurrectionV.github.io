@@ -40,9 +40,9 @@ car_analysis:
     caption: "Effect of conditioning inputs on unseen-task performance. Performance on 36 unseen SNI tasks under matched task descriptions, mismatched task descriptions, and random text."
 ---
 
-Neural network parameter generation is a paradigm of producing the trained weights of a target network through a learned generator. It has emerged as a new direction for acquiring model parameters beyond hand-designed algorithms and backpropagation. Instead of running a separate optimization process for every new task, a generator produces the weights directly from a task description or a few examples.
-
 Generative models can now produce text, images, and video from a simple natural language instruction. This makes us wonder whether neural network parameters can be treated as a new data modality and generated in the same way. For example, instead of training a cat-vs-dog classifier end to end, can we simply ask "give me a cat-vs-dog classifier" and get a CNN that tells cats from dogs?
+
+This is the goal of neural network parameter generation, a paradigm of producing the trained weights of a target network through a learned generator. It has emerged as a new direction for acquiring model parameters beyond hand-designed algorithms and backpropagation.
 
 More broadly, we have the following questions about parameter generation and weight space learning.
 
