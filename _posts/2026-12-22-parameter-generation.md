@@ -42,7 +42,9 @@ car_analysis:
 
 Neural network parameter generation is a paradigm of producing the trained weights of a target network through a learned generator. It has emerged as a new direction for acquiring model parameters beyond hand-designed algorithms and backpropagation. Instead of running a separate optimization process for every new task, a generator produces the weights directly from a task description or a few examples.
 
-This leads us to the following questions about parameter generation and weight space learning.
+Generative models can now produce text, images, and video from a simple natural language instruction. This makes us wonder whether neural network parameters can be treated as a new data modality and generated in the same way. For example, instead of training a cat-vs-dog classifier end to end, can we simply ask "give me a cat-vs-dog classifier" and get a CNN that tells cats from dogs?
+
+More broadly, we have the following questions about parameter generation and weight space learning.
 
 - *Can parameter generative models reach the level that generative models have reached for text and images?*
 - *Can a LoRA be generated from a natural language description or a few data samples, and turn a large model into a task-specific expert?*
