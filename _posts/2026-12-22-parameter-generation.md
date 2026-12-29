@@ -17,8 +17,6 @@ affiliation: "RIDER Lab, Department of Computer Science and Software Engineering
 show_date: true
 use_carousel: true
 car_methods:
-  - img: "/images/blog/methods/loragen.png"
-    caption: "<b>LoRAGen</b> (diffusion-based) encodes LoRA parameters into a latent space with an autoencoder and generates the latent with a diffusion model conditioned on a task description. Figure from <a href=\"https://openreview.net/forum?id=mrafO7aTYj\">Huang et al., 2026</a>."
   - img: "/images/blog/methods/t2l.png"
     caption: "<b>T2L</b> (hypernetwork-based) trains a hypernetwork that generates LoRA adaptation matrices from a task description in a single forward pass. Figure from <a href=\"https://openreview.net/forum?id=zWskCdu3QA\">Charakorn et al., 2025</a>."
   - img: "/images/blog/methods/neurogen.png"
