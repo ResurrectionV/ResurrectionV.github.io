@@ -17,14 +17,14 @@ affiliation: "RIDER Lab, Department of Computer Science and Software Engineering
 show_date: true
 use_carousel: true
 car_methods:
-  - img: "/images/blog/methods/rpg.png"
-    caption: "<b>RPG</b> (diffusion-based) splits the parameters of a network into tokens and generates them with a recurrent model that conditions a diffusion model. Figure from <a href=\"https://openreview.net/forum?id=65llKR17s4\">Wang et al., 2025b</a>."
+  - img: "/images/blog/methods/loragen.png"
+    caption: "<b>LoRAGen</b> (diffusion-based) encodes LoRA parameters into a latent space with an autoencoder and generates the latent with a diffusion model conditioned on a task description. Figure from <a href=\"https://openreview.net/forum?id=mrafO7aTYj\">Huang et al., 2026</a>."
   - img: "/images/blog/methods/t2l.png"
-    caption: "<b>T2L</b> (hypernetwork-based) trains a hypernetwork that generates LoRA adaptation matrices from a task description in a single forward pass. Figure from <a href=\"https://openreview.net/forum?id=zWskCdu3QA\">Charakorn et al., 2025</a>, CC BY-NC-SA 4.0."
+    caption: "<b>T2L</b> (hypernetwork-based) trains a hypernetwork that generates LoRA adaptation matrices from a task description in a single forward pass. Figure from <a href=\"https://openreview.net/forum?id=zWskCdu3QA\">Charakorn et al., 2025</a>."
   - img: "/images/blog/methods/neurogen.png"
-    caption: "<b>NeuroGen</b> (LLM-conditioned) uses a large language model to generate the parameters of a target network. Figure from <a href=\"https://arxiv.org/abs/2505.12470\">Wang et al., 2025a</a>, CC BY 4.0."
+    caption: "<b>NeuroGen</b> (LLM-conditioned) uses a large language model to generate the parameters of a target network. Figure from <a href=\"https://arxiv.org/abs/2505.12470\">Wang et al., 2025a</a>."
   - img: "/images/blog/methods/shine.png"
-    caption: "<b>SHINE</b> (context-level) maps a context to a LoRA in a single pass, and the LoRA then answers questions without the context in the prompt. Figure from <a href=\"https://arxiv.org/abs/2602.06358\">Liu et al., 2026</a>, CC BY 4.0."
+    caption: "<b>SHINE</b> (context-level) maps a context to a LoRA in a single pass, and the LoRA then answers questions without the context in the prompt. Figure from <a href=\"https://arxiv.org/abs/2602.06358\">Liu et al., 2026</a>."
 car_paragen:
   - img: "/images/blog/paragen-bench/overview.png"
     caption: "Overview of our proposed benchmark ParaGen-Bench."
