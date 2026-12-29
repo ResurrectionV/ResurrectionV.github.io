@@ -50,7 +50,7 @@ More broadly, we have the following questions about parameter generation and wei
 - *Can a LoRA be generated from a natural language description or a few data samples, and turn a large model into a task-specific expert?*
 - *Can the ability of LLMs be used to understand parameters and the weight space, and make parameters more interpretable?*
 
-To explore these questions, we have carried out several studies. We first build a benchmark that makes existing methods comparable. We then study how to scale LoRA generation with large banks of trained adapters. Finally, we analyze what current LoRA generation methods can already achieve and what comes next.
+To explore these questions, we have carried out three studies. (1) We first build a benchmark that makes existing methods comparable. (2) We then study how to scale LoRA generation with large banks of trained adapters. (3) Finally, we analyze what current LoRA generation methods can already achieve and what comes next.
 
 <div class="series">
   <a href="/blog/paragen-bench/"><span class="step">Step 1 &middot; Benchmark</span><span class="name">ParaGen-Bench</span><span class="desc">A benchmark for neural network parameter generation.</span><span class="authors"><b>Chenjia Li</b>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</span><span class="venue">ICLR 2027</span></a>
