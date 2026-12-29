@@ -16,13 +16,6 @@ authors:
 affiliation: "RIDER Lab, Department of Computer Science and Software Engineering, Auburn University"
 show_date: true
 use_carousel: true
-car_methods:
-  - img: "/images/blog/methods/t2l.png"
-    caption: "<b>T2L</b> (hypernetwork-based) trains a hypernetwork that generates LoRA adaptation matrices from a task description in a single forward pass. Figure from <a href=\"https://openreview.net/forum?id=zWskCdu3QA\">Charakorn et al., 2025</a>."
-  - img: "/images/blog/methods/neurogen.png"
-    caption: "<b>NeuroGen</b> (LLM-conditioned) uses a large language model to generate the parameters of a target network. Figure from <a href=\"https://arxiv.org/abs/2505.12470\">Wang et al., 2025a</a>."
-  - img: "/images/blog/methods/shine.png"
-    caption: "<b>SHINE</b> (context-level) maps a context to a LoRA in a single pass, and the LoRA then answers questions without the context in the prompt. Figure from <a href=\"https://arxiv.org/abs/2602.06358\">Liu et al., 2026</a>."
 car_paragen:
   - img: "/images/blog/paragen-bench/overview.png"
     caption: "Overview of our proposed benchmark ParaGen-Bench."
@@ -73,10 +66,8 @@ Existing methods fall into two settings.
 - **Task-level** generation produces the weights of a target network from a task description or data samples.
     - **Diffusion-based** methods generate weights through iterative denoising, including P-Diff (<a href="https://arxiv.org/abs/2402.13144">Wang et al., 2024</a>), RPG (<a href="https://openreview.net/forum?id=65llKR17s4">Wang et al., 2025b</a>), D2NWG (<a href="https://arxiv.org/abs/2402.18153">Soro et al., 2025</a>), TINA (<a href="https://openreview.net/forum?id=Sg4OTjUPgB">Li et al., 2025</a>), and LoRAGen (<a href="https://openreview.net/forum?id=mrafO7aTYj">Huang et al., 2026</a>).
     - **Hypernetwork-based** methods generate weights in a single forward pass, including SANE (<a href="https://arxiv.org/abs/2406.09997">Sch&uuml;rholt et al., 2024</a>), HyperTransformer (<a href="https://arxiv.org/abs/2201.04182">Zhmoginov et al., 2022</a>), DnD (<a href="https://openreview.net/forum?id=fTkBZLxBzV">Liang et al., 2025</a>), and T2L (<a href="https://openreview.net/forum?id=zWskCdu3QA">Charakorn et al., 2025</a>).
-    - **LLM-conditioned** methods either use language-model representations as conditioning inputs or use the reasoning capability of LLMs to read and write the target weights directly, including NeuroGen (<a href="https://arxiv.org/abs/2505.12470">Wang et al., 2025a</a>) and WSP (<a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al., 2026</a>).
+    - **LLM-conditioned** methods either use language-model representations as conditioning inputs or use the reasoning capability of LLMs to read and write the target weights directly, including NeuroGen (<a href="https://arxiv.org/abs/2505.12470">Wang et al., 2025a</a>) and Weight-Space Programming (WSP) (<a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al., 2026</a>).
 - **Context-level** generation encodes a context into adapter weights, allowing the model to answer questions about it without the context in the prompt, including Generative Adapter (<a href="https://arxiv.org/abs/2411.05877">Chen et al., 2025</a>) and SHINE (<a href="https://arxiv.org/abs/2602.06358">Liu et al., 2026</a>).
-
-{% include proj-carousel.html slides=page.car_methods %}
 
 ## Step 1: A Unified Benchmark
 
