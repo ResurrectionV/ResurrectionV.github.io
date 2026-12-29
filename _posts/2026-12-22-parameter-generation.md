@@ -82,23 +82,23 @@ Existing methods fall into two settings.
 
 ## Step 1: A Unified Benchmark
 
-Recently, a number of impactful and pioneering works on parameter generation have appeared, spanning diffusion-based, hypernetwork-based, and LLM-conditioned approaches. But these methods are evaluated on different tasks and trained on different datasets, and each covers only a few domains. It is hard to compare them fairly, or to see what problems current parameter generation methods have.
+Recently, a number of impactful and pioneering works on parameter generation have appeared, spanning diffusion-based, hypernetwork-based, and LLM-conditioned approaches. For example, T2L, DnD, and LoRAGen all generate LoRA adapters. T2L is trained on adapters for Super-Natural Instructions tasks, with one adapter per task. DnD is trained on many checkpoints collected during the fine-tuning of each dataset. LoRAGen is trained on adapters for FLAN tasks from LoRAHub. A key challenge is that these methods are trained on different datasets and prepare the target parameters in different ways, so their results are not comparable.
 
-To close this gap, we introduce <a href="/blog/paragen-bench/">ParaGen-Bench</a>, the first benchmark for neural network parameter generation. It comprises **44,000 trained checkpoints** across **41 architectures** and **29 datasets** in seven task domains, each paired with **50 paraphrased prompts** and structured metadata. This broad coverage enables direct comparison of different methods under the same target models and downstream evaluation.
+To make these methods comparable, we build <a href="/blog/paragen-bench/">ParaGen-Bench</a>, the first benchmark for neural network parameter generation. It comprises **44,000 trained checkpoints** across **41 architectures** and **29 datasets** in seven task domains. All methods are tested on the same target models with the same downstream evaluation.
 
 {% include proj-carousel.html slides=page.car_paragen %}
 
-We evaluate eleven representative methods and identify three main findings.
+With eleven methods under the same setting, we have three insights.
 
-- **Task perspective.** The evaluated methods produce less reliable parameters for image segmentation and reinforcement learning, where small errors in generated parameters can substantially affect pixel-level predictions or action selection.
-- **Training perspective.** Better training objectives improve LoRA generation: reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately.
-- **Target model size perspective.** Performance gaps increase as target models grow larger, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks.
+- **Insight 1. The gap depends on the task.** On text classification, the best generator reaches 70.03 against 71.30 for trained models. On image segmentation it is 45.87 against 69.79, and on reinforcement learning most generators get negative scores. A small error in the parameters is enough to break pixel-level predictions or action selection.
+- **Insight 2. The training objective matters for LoRA.** Reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately.
+- **Insight 3. The gap grows with the target model.** Performance gaps increase as target models grow larger. The structure of the model also matters. SANE reaches 78.12 on BERT-tiny and 11.72 on MobileNetV3, two models of similar size.
 
-Based on these results, we suggest three directions for future work.
+These insights point to three directions for future work.
 
-- **Training objectives.** In image segmentation and reinforcement learning, a small error in the generated parameters causes a large drop in task performance. A generator trained only to reconstruct parameters does not see this drop. Training with the downstream task loss is one way to address it.
-- **Generation targets.** For LoRA, the matrices A and B are not unique for the same weight update, and reconstructing the full adaptation matrix works better. Future methods could generate a representation of the update that removes this ambiguity.
-- **Larger target models.** The gap to trained parameters grows with the size of the target model. Closing this gap may require generators that model the layer structure of the target network.
+- **Train with the task loss.** A generator trained only to reconstruct parameters does not see the drop in Insight 1. Training with the downstream task loss is one way to address it.
+- **Choose a better generation target.** For LoRA, the matrices A and B are not unique for the same weight update. Future methods could generate a representation of the update that removes this ambiguity.
+- **Model the structure of the target network.** Closing the gap in Insight 3 may require generators that model the layer structure of the target network.
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/paragen-bench/">Read more about ParaGen-Bench</a></div>
 
