@@ -1,5 +1,5 @@
 ---
-title: "Neural Network Parameter Generation: How Far Is AI from Understanding AI?"
+title: "Towards AI for Model Weight Generation: Where Are We Now and What Comes Next?"
 date: 2026-12-22 12:00:00 -0600
 permalink: /blog/parameter-generation/
 redirect_from:
@@ -8,7 +8,7 @@ blog: true
 excerpt: "How three works connect: a unified benchmark for parameter generation, scaling LoRA generation with large adapter banks, and an analysis of what works and what comes next."
 teaser: /images/selected/paragen-bench-overview.png
 layout: project
-subtitle: "Neural Network Parameter Generation: How Far Is AI from Understanding AI?"
+subtitle: "Towards AI for Model Weight Generation: Where Are We Now and What Comes Next?"
 nav_title: "Parameter Generation"
 authors:
   - name: "Chenjia Li"
