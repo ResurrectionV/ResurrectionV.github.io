@@ -104,41 +104,45 @@ These insights point to three directions for future work.
 
 ## Step 2: Scaling LoRA Generation
 
-Several recent works generate a LoRA adapter for a new task without per-task training. But these generators are trained on a few hundred checkpoints or about a thousand tasks, and the benchmark shows that gaps remain between generated and trained LoRA adapters. It is unclear whether previously optimized task adapters can serve as supervision at a much larger scale, and how generation changes as this supervision grows.
+Next, we are curious whether a scaling law appears in LoRA generation from few-shot examples. Generative models for text and images keep improving with more training data, but existing LoRA generators are trained on only a few hundred adapters or tasks.
 
-To study this, we introduce <a href="/blog/stage/">STAGE</a>, a conditional Flow Matching framework that generates LoRA adapters directly from support examples without gradient-based adapter fitting at deployment. For image classification, we construct up to **100,000 fitted adapters per dataset-backbone pair**, and compare bank sizes of 1K, 10K, and 100K.
+To study this question, we first build the training data at scale. A task is a small set of labeled examples, and each task has one LoRA adapter trained on it. For vision, a task is a 10-class classification problem drawn from CIFAR-100 or Tiny-ImageNet. We train **100,000 adapters** for each of six dataset-backbone pairs. For language, a task is 100 examples drawn from one dataset. We train **10,000 adapters** for each of 14 datasets, covering commonsense reasoning, math, SQL, and Python.
+
+With these adapter banks, we propose <a href="/blog/stage/">STAGE</a>, a conditional Flow Matching framework that generates a LoRA adapter directly from a few support examples, one image per class for vision and 10 examples for language, without gradient-based adapter fitting at deployment.
 
 {% include proj-carousel.html slides=page.car_stage %}
 
-We identify three main findings.
+We have three insights.
 
-- **Scaling perspective.** At a fixed generation budget, support-selected accuracy increases from the 1K to the 100K bank in all six dataset-backbone settings.
-- **Image classification.** With only a few support images, generated adapters improve official-split accuracy over the frozen classifier by up to approximately 13.4 and 9.9 percentage points on CIFAR-100 and Tiny-ImageNet.
-- **Text generation.** A text generator evaluated on 14 language-generation datasets reaches accuracy gains of 31.7 and 21.9 percentage points on e-SNLI and WikiSQL.
+- **Insight 1. More adapters help, but not equally in vision and language.** For image classification, accuracy increases from the 1K to the 100K bank in all six dataset-backbone settings. For text, the largest improvements occur between 200 and 1,000 adapters per dataset, and further scaling yields comparatively small changes.
+- **Insight 2. A few examples are enough to generate a useful adapter.** With one image per class, generated adapters improve over the frozen classifier by up to 13.4 points on CIFAR-100 and 9.9 points on Tiny-ImageNet. With 10 examples, they improve over the base model on all 14 text datasets, by 31.7 points on e-SNLI and 21.9 points on WikiSQL.
+- **Insight 3. Generated adapters can beat adapters trained on the task.** On 12 of 14 text datasets, the generated adapter outperforms a LoRA trained directly on 100 examples of the same task. Full SFT is still higher on all datasets.
 
-Based on these results, we suggest two directions for future work.
+These insights point to four directions for future work.
 
-- **Larger adapter banks.** Fitted adapters can serve as reusable training data. The largest banks we build have 100K adapters per dataset-backbone pair for image classification and 1K adapters per dataset for text generation. Whether the gain continues beyond these sizes remains open.
-- **Where scaling helps.** The benefit of a larger bank varies with the task and the backbone. Knowing which tasks benefit could guide which adapters to collect.
+- **Generalization beyond the bank.** On text datasets outside generator training, transfer is positive but not uniform. Gains are small on five multiple-choice datasets and mixed on math, Python, and SQL. Future work could improve transfer to datasets outside the bank.
+- **Task-level adaptation for text.** In our text benchmark, a task is a random sample of one dataset, and adaptation is at the level of the dataset. Future work could define text tasks that differ within one dataset, as class sets do in vision.
+- **Better candidate selection.** A gap remains between the adapter selected with the support set and the best of the generated candidates. Better selection from a few examples can narrow it.
+- **Deeper layers and lower cost.** Future work could extend adaptation to deeper vision layers and reduce the costs of bank construction and sampling.
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/stage/">Read more about STAGE</a></div>
 
 ## Step 3: What Works and What Comes Next
 
-LoRA generation has recently emerged as an approach to language model adaptation, producing LoRA adapters in a single forward pass without per-task training. But what existing LoRA generation methods can and cannot achieve is still not well understood.
+After building a benchmark and scaling LoRA generation, we feel this is a good time to pause and take a careful look at LoRA parameter generation. What works now, and what should come next?
 
-We systematically investigate **five typical LoRA generation methods** across both task-level and context-level settings, evaluating their performance and efficiency against **five created baselines**.
+To answer this, we systematically investigate **five typical LoRA generation methods** across both task-level and context-level settings, evaluating their performance and efficiency against **five created baselines**.
 
 {% include proj-carousel.html slides=page.car_analysis %}
 
-We identify four main findings.
+We have four insights.
 
-- **Seen tasks.** Task- and context-level LoRA generation achieve performance comparable to task-specific SFT on seen tasks and to context distillation at substantially lower adaptation costs.
-- **Unseen tasks.** Current LoRA generation methods show limited generalization to unseen tasks.
-- **Training-task density.** Training on more diverse task combinations can improve generalization to unseen tasks.
-- **Task-condition following.** Task-condition following should be taken into consideration when we evaluate LoRA generation.
+- **Insight 1. LoRA generation works on seen tasks, at a lower cost.** Task-level LoRA generation approaches task-specific SFT performance on seen tasks at substantially lower adaptation costs. Context-level generation achieves performance comparable to context distillation in most settings.
+- **Insight 2. Generalization to unseen tasks is limited.** Generators trained on 220 SNI tasks show limited and inconsistent generalization on 36 unseen SNI tasks and 10 unseen benchmarks.
+- **Insight 3. More diverse training tasks help.** Training on more diverse task combinations improves generalization to unseen tasks. On tasks built from eight DBpedia classes, both T2L and LoRAGen improve as the training tasks cover more of the task space.
+- **Insight 4. Downstream performance is not enough.** Downstream performance does not fully reflect whether a generated LoRA follows the task condition it is given. Task-condition following should be taken into consideration when we evaluate LoRA generation.
 
-Based on these results, we suggest two directions for future work.
+These insights point to two directions for future work.
 
 - **Generalization to unseen tasks.** Future methods should improve generalization to unseen tasks to reach performance comparable to task-specific SFT.
 - **Evaluation beyond task performance.** LoRA generation methods should also be assessed on other dimensions, such as task-condition following.
