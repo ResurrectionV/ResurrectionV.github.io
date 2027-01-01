@@ -27,7 +27,7 @@ car_paragen:
     caption: "Statistics of checkpoints and prompts across seven task domains."
     width: "72%"
 car_stage:
-  - img: "/images/blog/stage/scaling.png"
+  - img: "/images/blog/stage/scaling-stacked.png"
     caption: "Scaling task-specific adapter banks. (a) Image classification: increasing the task-specific LoRA bank from 1K to 100K adapters per dataset&ndash;backbone pair improves the accuracy of generated adapters. (b) Text generation: scaling the task-specific adapter bank from 200 to 1K adapters per dataset similarly improves downstream task adaptation."
   - img: "/images/blog/stage/pipeline.png"
     caption: "Overview of the four-step pipeline for STAGE."
