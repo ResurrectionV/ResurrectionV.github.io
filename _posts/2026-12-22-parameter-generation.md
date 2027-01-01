@@ -40,13 +40,13 @@ car_analysis:
     caption: "Effect of conditioning inputs on unseen-task performance. Performance on 36 unseen SNI tasks under matched task descriptions, mismatched task descriptions, and random text."
 ---
 
-Generative models can now produce text, images, and video from a simple natural language instruction. But it is still unknown whether neural network parameters can be treated as a new data modality and reliably generated from a natural language description or a few data samples. For example, can we simply ask "give me a cat-vs-dog classifier" and get a CNN that tells cats from dogs, without gradient-based optimization? To answer this, we explore neural network parameter generation step by step and answer the following research questions.
+Generative models can now produce text, images, and video from a simple natural language instruction. But it is still unknown whether neural network parameters can be treated as a new data modality and reliably generated from a natural language description or a few data samples. For example, can we simply ask "give me a cat-vs-dog classifier" and get a CNN that tells cats from dogs, without gradient-based optimization? We believe now is a good time to explore neural network parameter generation, and we ask the following research questions.
 
 - *Can parameter generative models reach the level that generative models have reached for text and images?*
 - *Can a LoRA be generated from a natural language description or a few data samples, and turn a large model into a task-specific expert?*
 - *Can the ability of LLMs be used to understand parameters and the weight space, and make parameters more interpretable?*
 
-To explore these questions, we have carried out three studies. (1) We first build a benchmark that makes existing methods comparable. (2) We then study how to scale LoRA generation with large banks of trained adapters. (3) Finally, we analyze what current LoRA generation methods can already achieve and what comes next.
+To answer these questions, we have carried out three studies. (1) We first build a benchmark that makes existing methods comparable. (2) We then study how to scale LoRA generation with large banks of trained adapters. (3) Finally, we analyze what current LoRA generation methods can already achieve and what comes next.
 
 <div class="series">
   <a href="/blog/paragen-bench/"><span class="step">Step 1 &middot; Benchmark</span><span class="name">ParaGen-Bench</span><span class="desc">A benchmark for neural network parameter generation.</span><span class="authors"><b>Chenjia Li</b>, Ruiquan Huang, Yusen Zhang, Xi Li, Jiaqi Wang</span><span class="venue">ICLR 2027</span></a>
