@@ -40,9 +40,7 @@ car_analysis:
     caption: "Effect of conditioning inputs on unseen-task performance. Performance on 36 unseen SNI tasks under matched task descriptions, mismatched task descriptions, and random text."
 ---
 
-Generative models can now produce text, images, and video from a simple natural language instruction. Can neural network parameters be treated as a new data modality and generated in the same way? For example, can we simply ask "give me a cat-vs-dog classifier" and get a CNN that tells cats from dogs, without gradient-based optimization? This motivates us to explore neural network parameter generation, where a generator learns to produce the trained weights of a target network.
-
-More broadly, we have the following questions about parameter generation and weight space learning.
+Generative models can now produce text, images, and video from a simple natural language instruction. But it is still unknown whether neural network parameters can be treated as a new data modality and reliably generated from a natural language description or a few data samples. For example, can we simply ask "give me a cat-vs-dog classifier" and get a CNN that tells cats from dogs, without gradient-based optimization? To answer this, we explore neural network parameter generation step by step and answer the following research questions.
 
 - *Can parameter generative models reach the level that generative models have reached for text and images?*
 - *Can a LoRA be generated from a natural language description or a few data samples, and turn a large model into a task-specific expert?*
