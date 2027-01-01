@@ -42,7 +42,7 @@ car_analysis:
 
 <figure class="post-fig">
   <img src="/images/blog/parameter-generation/training-vs-generation.png" alt="Conventional training and parameter generation">
-  <figcaption>Conventional training fits the weights of a network with labeled data and backpropagation. Parameter generation produces the weights directly from a task description or a few data samples.</figcaption>
+  <figcaption><b>Conventional training fits the weights of a network with labeled data and backpropagation. Parameter generation produces the weights directly from a task description or a few data samples.</b></figcaption>
 </figure>
 
 Generative models can now produce text, images, and video from a simple natural language instruction. But it is still unknown whether neural network parameters can be treated as a new data modality and reliably generated from a natural language description or a few data samples. For example, can we simply ask *"Build a cat vs. dog classifier"* and get a CNN that tells cats from dogs, without gradient-based optimization? We believe now is a good time to explore neural network parameter generation, and we ask the following research questions.
