@@ -70,6 +70,11 @@ Existing methods fall into two settings.
     - **LLM-conditioned** methods either use language-model representations as conditioning inputs or use the reasoning capability of LLMs to read and write the target weights directly, including NeuroGen (<a href="https://arxiv.org/abs/2505.12470">Wang et al., 2025a</a>) and Weight-Space Programming (WSP) (<a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al., 2026</a>).
 - **Context-level** generation encodes a context into adapter weights, allowing the model to answer questions about it without the context in the prompt, including Generative Adapter (<a href="https://arxiv.org/abs/2411.05877">Chen et al., 2025</a>) and SHINE (<a href="https://arxiv.org/abs/2602.06358">Liu et al., 2026</a>).
 
+<figure class="post-fig">
+  <img src="/images/blog/parameter-generation/existing-methods.png" alt="Task-level and context-level parameter generation">
+  <figcaption><b>Task-level generation produces the weights of a target network from a task description or data samples. Context-level generation encodes a context into adapter weights, and the model then answers questions without the context in the prompt.</b></figcaption>
+</figure>
+
 ## Step 1: A Unified Benchmark
 
 Recently, a number of impactful and pioneering works on parameter generation have appeared, spanning diffusion-based, hypernetwork-based, and LLM-conditioned approaches. For example, T2L, DnD, and LoRAGen all generate LoRA adapters. T2L is trained on adapters for Super-Natural Instructions (<a href="https://arxiv.org/abs/2204.07705">Wang et al., 2022</a>) tasks, with one adapter per task. DnD is trained on many checkpoints collected during the fine-tuning of each dataset. LoRAGen is trained on adapters for FLAN (<a href="https://arxiv.org/abs/2109.01652">Wei et al., 2022</a>) tasks from LoRAHub (<a href="https://arxiv.org/abs/2307.13269">Huang et al., 2023</a>). A key challenge is that these methods are trained on different datasets and prepare the target parameters in different ways. Their results are not directly comparable.
