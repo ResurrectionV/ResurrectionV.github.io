@@ -17,7 +17,7 @@ affiliation: "RIDER Lab, Department of Computer Science and Software Engineering
 show_date: true
 use_carousel: true
 car_paragen:
-  - img: "/images/blog/paragen-bench/overview.png"
+  - img: "/images/blog/paragen-bench/overview-grid.png"
     caption: "Overview of our proposed benchmark ParaGen-Bench."
   - img: "/images/blog/paragen-bench/pipeline.png"
     caption: "Overview of the construction pipeline and examples."
