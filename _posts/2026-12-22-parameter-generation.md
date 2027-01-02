@@ -37,7 +37,7 @@ car_analysis:
   - img: "/images/blog/lora-generation/efficiency-task.png"
     caption: "<b>(a) The cost of <u>training one generator</u>, as a percentage of the cost of training a LoRA for every task with SFT. (b) After training, the FLOPs needed to <u>generate one adapter</u>, compared with the FLOPs needed to train one with SFT.</b>"
   - img: "/images/blog/lora-generation/density.png"
-    caption: "<b>Each task is a <u>different combination of eight DBpedia classes</u> that the model must answer yes to. (a) <u>Accuracy on 20 unseen tasks</u> as the number of training tasks grows. (b) How often the generated adapter gets <u>all eight class decisions</u> right.</b>"
+    caption: "<b>Each task picks some of <u>eight DBpedia classes</u>, and the model answers yes if a text belongs to one of them. (a) <u>Accuracy on 20 unseen tasks</u> as the number of training tasks grows. (b) The <u>percentage of generated adapters</u> that get all eight class decisions right.</b>"
   - img: "/images/blog/lora-generation/condition.png"
     caption: "<b>We generate an adapter from the <u>right task description (matched)</u>, the <u>description of another task (mismatched)</u>, or <u>random text</u>. The scores of T2L and DnD barely change, and stay close to the <u>average of all training adapters</u> (dashed line).</b>"
 ---
