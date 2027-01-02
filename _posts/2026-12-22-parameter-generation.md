@@ -18,7 +18,7 @@ show_date: true
 use_carousel: true
 car_paragen:
   - img: "/images/blog/paragen-bench/overview-a.png"
-    caption: "Overview of ParaGen-Bench. Task coverage and metadata."
+    caption: "ParaGen-Bench covers <b>seven task domains</b>. Each model comes with metadata that records its <b>training information</b> and <b>model parameter information</b>."
   - img: "/images/blog/paragen-bench/overview-b.png"
     caption: "Overview of ParaGen-Bench. Prompts and checkpoints."
   - img: "/images/blog/paragen-bench/pipeline.png"
