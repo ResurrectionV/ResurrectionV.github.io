@@ -108,13 +108,13 @@ Next, we are curious whether a scaling law appears in LoRA generation. To explor
 
 {% include proj-carousel.html slides=page.car_stage %}
 
-We have three insights.
+We have three findings.
 
-- **Insight 1. More adapters help, but not equally in vision and language.** For image classification, accuracy increases from the 1K to the 100K bank in all six dataset-backbone settings. For text, the largest improvements occur between 200 and 1,000 adapters per dataset, and further scaling yields comparatively small changes.
-- **Insight 2. A few examples are enough to generate a useful adapter.** With one image per class, generated adapters improve over the frozen classifier by up to 13.4 points on CIFAR-100 and 9.9 points on Tiny-ImageNet. With 10 examples, they improve over the base model on all 14 text datasets, by 31.7 points on e-SNLI and 21.9 points on WikiSQL.
-- **Insight 3. Generated adapters can beat adapters trained on the task.** On 12 of 14 text datasets, the generated adapter outperforms a LoRA trained directly on 100 examples of the same task. Full SFT is still higher on all datasets.
+- **Finding 1. More adapters improve LoRA generation.** In vision, performance keeps improving all the way from 1K to 100K adapters, but in language most of the improvement already comes between 200 and 1K adapters per dataset.
+- **Finding 2. A few examples are enough to generate a useful adapter.** Given only one image per class, generated adapters improve the frozen classifier by up to 13.4 points, and 10 examples are enough to improve the base model on all 14 language datasets.
+- **Finding 3. Generated adapters can outperform adapters trained on the same task.** On 12 of 14 language datasets, generated adapters outperform LoRA adapters trained on 100 examples of the same task, but a gap to training on the full dataset remains.
 
-These insights point to four directions for future work.
+These findings point to four directions for future work.
 
 - **Generalization beyond the bank.** On text datasets outside generator training, transfer is positive but not uniform. Gains are small on five multiple-choice datasets and mixed on math, Python, and SQL. Future work could improve transfer to datasets outside the bank.
 - **Task-level adaptation for text.** In our text benchmark, a task is a random sample of one dataset, and adaptation is at the level of the dataset. Future work could define text tasks that differ within one dataset, as class sets do in vision.
