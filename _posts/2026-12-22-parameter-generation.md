@@ -125,7 +125,7 @@ These findings point to four directions for future work.
 
 ## Step 3: What Works and What Comes Next
 
-After building a benchmark and scaling LoRA generation, we feel this is a good time to pause and take a careful look at LoRA parameter generation. **What works now, and what should come next?** To answer this, we systematically investigate **five typical LoRA generation methods** across both task-level and context-level settings, evaluating their performance and efficiency against **five created baselines**.
+After building a benchmark and scaling LoRA generation, we feel this is a good time to pause and take a careful look at LoRA parameter generation. **What works now, and what should come next?** To answer this, we systematically investigate **five representative LoRA generation methods** across both task-level and context-level settings, evaluating their performance and efficiency against **five strong baselines**.
 
 {% include proj-carousel.html slides=page.car_analysis %}
 
