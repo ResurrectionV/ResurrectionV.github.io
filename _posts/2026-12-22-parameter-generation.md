@@ -134,7 +134,7 @@ We have four findings.
 - **Finding 1. LoRA generation works on seen tasks, but the gap grows with more tasks.** Generated adapters are comparable to SFT on 20 seen tasks at a lower adaptation cost, but fall far below SFT on 220 SNI tasks.
 - **Finding 2. Generalization to unseen tasks is limited.** On unseen tasks, generated adapters improve over the base model, but the gap to task-specific LoRA adapters is much larger than on seen tasks.
 - **Finding 3. More diverse training tasks improve generalization.** On tasks built from eight DBpedia classes, both T2L and LoRAGen improve on unseen tasks as the training tasks cover more of the task space.
-- **Finding 4. Evaluation should consider task-condition following.** Given a mismatched task description or random text, T2L and DnD score almost the same as with the matched one, which downstream performance alone does not show.
+- **Finding 4. Evaluation should consider task-condition following.** Generated adapters improve performance over the base model, but the adapters generated from different task conditions differ little from each other.
 
 These findings point to two directions for future work.
 
