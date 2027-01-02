@@ -131,14 +131,14 @@ To answer this, we systematically investigate **five typical LoRA generation met
 
 {% include proj-carousel.html slides=page.car_analysis %}
 
-We have four insights.
+We have four findings.
 
-- **Insight 1. LoRA generation works on seen tasks, at a lower cost.** Task-level LoRA generation approaches task-specific SFT performance on seen tasks at substantially lower adaptation costs. Context-level generation achieves performance comparable to context distillation in most settings.
-- **Insight 2. Generalization to unseen tasks is limited.** Generators trained on 220 SNI tasks show limited and inconsistent generalization on 36 unseen SNI tasks and 10 unseen benchmarks.
-- **Insight 3. More diverse training tasks help.** Training on more diverse task combinations improves generalization to unseen tasks. On tasks built from eight DBpedia classes, both T2L and LoRAGen improve as the training tasks cover more of the task space.
-- **Insight 4. Downstream performance is not enough.** Downstream performance does not fully reflect whether a generated LoRA follows the task condition it is given. Task-condition following should be taken into consideration when we evaluate LoRA generation.
+- **Finding 1. LoRA generation works on seen tasks, at a lower cost.** Task-level LoRA generation approaches task-specific SFT performance on seen tasks at substantially lower adaptation costs. Context-level generation achieves performance comparable to context distillation in most settings.
+- **Finding 2. Generalization to unseen tasks is limited.** Generators trained on 220 SNI tasks show limited and inconsistent generalization on 36 unseen SNI tasks and 10 unseen benchmarks.
+- **Finding 3. More diverse training tasks help.** Training on more diverse task combinations improves generalization to unseen tasks. On tasks built from eight DBpedia classes, both T2L and LoRAGen improve as the training tasks cover more of the task space.
+- **Finding 4. Downstream performance is not enough.** Downstream performance does not fully reflect whether a generated LoRA follows the task condition it is given. Task-condition following should be taken into consideration when we evaluate LoRA generation.
 
-These insights point to two directions for future work.
+These findings point to two directions for future work.
 
 - **Generalization to unseen tasks.** Future methods should improve generalization to unseen tasks to reach performance comparable to task-specific SFT.
 - **Evaluation beyond task performance.** LoRA generation methods should also be assessed on other dimensions, such as task-condition following.
