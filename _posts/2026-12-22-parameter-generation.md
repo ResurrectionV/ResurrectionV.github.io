@@ -22,7 +22,7 @@ car_paragen:
   - img: "/images/blog/paragen-bench/overview-b.png"
     caption: "<b>Starting from a <u>base template</u> and the <u>metadata</u>, we use an LLM to collect <u>14,250 prompts</u>. We also record the <u>training trajectories</u> with 44,000 checkpoints.</b>"
   - img: "/images/blog/paragen-bench/pipeline.png"
-    caption: "Overview of the construction pipeline and examples."
+    caption: "<b>To build the benchmark, we (1) choose a <u>training dataset</u>, (2) choose a <u>target architecture</u>, (3) set up the <u>training configuration</u>, and (4) train the model and collect its <u>metadata</u>. Finally, we give the metadata to an LLM to <u>augment the prompts</u>.</b>"
   - img: "/images/blog/paragen-bench/statistics.png"
     caption: "Statistics of checkpoints and prompts across seven task domains."
     width: "72%"
