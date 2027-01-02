@@ -24,7 +24,7 @@ car_paragen:
   - img: "/images/blog/paragen-bench/pipeline.png"
     caption: "<b>To build the benchmark, we (1) choose a <u>training dataset</u>, (2) choose a <u>target architecture</u>, (3) set up the <u>training configuration</u>, and (4) train the model and collect its <u>metadata</u>. Finally, we give the metadata to an LLM to <u>augment the prompts</u>.</b>"
   - img: "/images/blog/paragen-bench/statistics.png"
-    caption: "Statistics of checkpoints and prompts across seven task domains."
+    caption: "<b>Statistics of checkpoints and prompts across seven task domains.</b>"
     width: "72%"
 car_stage:
   - img: "/images/blog/stage/scaling-stacked.png"
