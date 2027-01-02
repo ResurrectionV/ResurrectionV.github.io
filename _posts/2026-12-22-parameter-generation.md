@@ -111,8 +111,8 @@ Next, we are curious whether a scaling law appears in LoRA generation. To explor
 We have three findings.
 
 - **Finding 1. More adapters improve LoRA generation.** In vision, performance keeps improving all the way from 1K to 100K adapters, but in language most of the improvement already comes between 200 and 1K adapters per dataset.
-- **Finding 2. A few examples are enough to generate a useful adapter.** Given only one image per class, generated adapters improve the frozen classifier by up to 13.4 points, and 10 examples are enough to improve the base model on all 14 language datasets.
-- **Finding 3. Generated adapters can outperform adapters trained on the same task.** On 12 of 14 language datasets, generated adapters outperform LoRA adapters trained on 100 examples of the same task, but a gap to training on the full dataset remains.
+- **Finding 2. A few examples are enough to generate a useful adapter.** Generated adapters improve the frozen classifier by up to 13.4 points with one image per class, and the base model on all 14 language datasets with 10 examples.
+- **Finding 3. Generated adapters can outperform adapters trained on the same task.** They outperform LoRA adapters trained on 100 examples on 12 of 14 language datasets, but a gap to full-dataset training remains.
 
 These findings point to four directions for future work.
 
