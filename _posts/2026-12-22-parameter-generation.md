@@ -91,7 +91,7 @@ With eleven methods under the same setting, we have three findings.
     - **In image segmentation**, a small error in the generated weights is amplified into pixel-wise errors, which leads to lower performance and larger variation in performance.
     - **In reinforcement learning**, a small error in the generated weights changes the actions the agent takes, and these wrong actions add up over an episode, resulting in a low total reward.
     - **In LoRA adaptation**, adapters are easier to generate than full model parameters, but they become harder to generate as the number of LoRA tasks grows.
-- **Finding 2. LoRA generation needs a more suitable objective function.** LoRAGen supervises the full adaptation matrix ΔW = BA with direction and spectral losses. This is more effective than reconstructing the low-rank factors A and B separately by minimizing the reconstruction error.
+- **Finding 2. LoRA generation needs a more suitable objective function.** LoRAGen supervises the full adaptation matrix ΔW = BA with direction and spectral losses. This is more effective than minimizing the difference between generated and target LoRA adapters on A and B separately.
 - **Finding 3. The larger the target model, the larger the gap.** The type of layers in the model matters too. SANE reaches 78.12 on BERT-tiny and 11.72 on MobileNetV3, two models of similar size.
 
 These findings point to three directions for future work.
