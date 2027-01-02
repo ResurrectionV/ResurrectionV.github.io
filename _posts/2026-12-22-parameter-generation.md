@@ -18,9 +18,9 @@ show_date: true
 use_carousel: true
 car_paragen:
   - img: "/images/blog/paragen-bench/overview-a.png"
-    caption: "ParaGen-Bench covers <b>seven task domains</b>. Each model comes with metadata that records its <b>training information</b> and <b>model parameter information</b>."
+    caption: "<b>ParaGen-Bench covers <u>seven task domains</u>. Each model comes with metadata that records its <u>training information</u> and <u>model parameter information</u>.</b>"
   - img: "/images/blog/paragen-bench/overview-b.png"
-    caption: "Overview of ParaGen-Bench. Prompts and checkpoints."
+    caption: "<b>Starting from a <u>base template</u> and the <u>metadata</u>, we use an LLM to collect <u>14,250 prompts</u>. We also record the <u>training trajectories</u> with 44,000 checkpoints.</b>"
   - img: "/images/blog/paragen-bench/pipeline.png"
     caption: "Overview of the construction pipeline and examples."
   - img: "/images/blog/paragen-bench/statistics.png"
