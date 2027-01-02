@@ -37,7 +37,7 @@ car_analysis:
   - img: "/images/blog/lora-generation/efficiency-task.png"
     caption: "<b>(a) The cost of <u>training one generator</u>, as a percentage of the cost of training a LoRA for every task with SFT. (b) After training, the FLOPs needed to <u>generate one adapter</u>, compared with the FLOPs needed to train one with SFT.</b>"
   - img: "/images/blog/lora-generation/density.png"
-    caption: "Effect of training-task density on generalization. Generators are trained on increasing numbers of tasks defined by combinations of eight DBpedia classes and evaluated on 20 unseen tasks."
+    caption: "<b>We build tasks from <u>eight DBpedia classes</u>. Each task picks a <u>different combination of the classes</u>, and the model answers yes when a text belongs to one of them. As the generator is trained on more combinations, it <u>generalizes better to unseen combinations</u>, in accuracy (a) and in how often all eight class decisions are right (b).</b>"
   - img: "/images/blog/lora-generation/condition.png"
     caption: "<b>We generate an adapter from the <u>right task description (matched)</u>, the <u>description of another task (mismatched)</u>, or <u>random text</u>. The scores of T2L and DnD barely change, and stay close to the <u>average of all training adapters</u> (dashed line).</b>"
 ---
