@@ -28,11 +28,11 @@ car_paragen:
     width: "72%"
 car_stage:
   - img: "/images/blog/stage/scaling-stacked.png"
-    caption: "Scaling task-specific adapter banks. (a) Image classification: increasing the task-specific LoRA bank from 1K to 100K adapters per dataset&ndash;backbone pair improves the accuracy of generated adapters. (b) Text generation: scaling the task-specific adapter bank from 200 to 1K adapters per dataset similarly improves downstream task adaptation."
+    caption: "<b><u>Scaling the LoRA bank</u> improves LoRA generation, (a) from 1K to 100K adapters for image classification and (b) from 200 to 1K adapters for text generation.</b>"
   - img: "/images/blog/stage/pipeline.png"
-    caption: "Overview of the four-step pipeline for STAGE."
+    caption: "<b>STAGE has four steps. (1) Build a <u>task-specific LoRA bank</u>, (2) pair each adapter with its <u>task condition</u>, (3) train a <u>conditional Flow Matching</u> model, and (4) scale at test time by generating K adapters and <u>selecting the best of K</u> with the support examples.</b>"
   - img: "/images/blog/stage/bank-scaling.png"
-    caption: "Effect of scaling LoRA banks on generated-adapter performance. Left: image classification tasks. Right: 5 text datasets."
+    caption: "<b>Performance of generated adapters as the <u>LoRA bank grows</u>. (a) Image classification keeps improving up to 100K adapters. (b) Text generation improves most from 200 to 1K adapters.</b>"
 car_analysis:
   - img: "/images/blog/lora-generation/efficiency-task.png"
     caption: "Task-level adaptation efficiency. (a) Total training FLOPs as the number of SNI tasks increases, normalized by the cost of training one task-specific LoRA per task with SFT. (b) Marginal FLOPs required to adapt to one new task after generator training."
