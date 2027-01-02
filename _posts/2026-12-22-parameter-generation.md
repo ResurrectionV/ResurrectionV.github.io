@@ -30,7 +30,7 @@ car_stage:
   - img: "/images/blog/stage/scaling-stacked.png"
     caption: "<b><u>Scaling the LoRA bank</u> improves LoRA generation, (a) from 1K to 100K adapters for image classification and (b) from 200 to 1K adapters for text generation.</b>"
   - img: "/images/blog/stage/pipeline.png"
-    caption: "<b>STAGE has four steps. (1) Build a <u>task-specific LoRA bank</u>, (2) pair each adapter with its <u>task condition</u>, (3) train a <u>conditional Flow Matching</u> model, and (4) scale at test time by generating K adapters and <u>selecting the best of K</u> with the support examples.</b>"
+    caption: "<b>STAGE has four steps. (1) Build a <u>task-specific LoRA bank</u>, (2) pair each adapter with its <u>task condition</u>, (3) train a <u>conditional Flow Matching</u> model, and (4) scale at test time by generating N adapters and <u>selecting the best of N</u> with the support examples.</b>"
   - img: "/images/blog/stage/bank-scaling.png"
     caption: "<b>Performance of generated adapters as the <u>LoRA bank grows</u>. (a) Image classification keeps improving up to 100K adapters. (b) Text generation improves most from 200 to 1K adapters.</b>"
 car_analysis:
