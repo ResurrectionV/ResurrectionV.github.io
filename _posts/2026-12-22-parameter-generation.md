@@ -104,11 +104,7 @@ These findings point to three directions for future work.
 
 ## Step 2: Scaling LoRA Generation
 
-Next, we are curious whether a scaling law appears in LoRA generation from few-shot examples. Generative models for text and images keep improving with more training data, but existing LoRA generators are trained on only a few hundred adapters or tasks.
-
-To study this question, we first build the training data at scale. A task is a small set of labeled examples, and each task has one LoRA adapter trained on it. For vision, a task is a 10-class classification problem drawn from CIFAR-100 or Tiny-ImageNet. We train **100,000 adapters** for each of six dataset-backbone pairs. For language, a task is 100 examples drawn from one dataset. We train **10,000 adapters** for each of 14 datasets, covering commonsense reasoning, math, SQL, and Python.
-
-With these adapter banks, we propose <a href="/blog/stage/">STAGE</a>, a conditional Flow Matching framework that generates a LoRA adapter directly from a few support examples, one image per class for vision and 10 examples for language, without gradient-based adapter fitting at deployment.
+Next, we are curious whether a scaling law appears in LoRA generation. To explore this, we build LoRA adapters at scale. We sample 100 examples from a dataset and train one LoRA adapter on them, and each adapter is one task. In this way, we train **100,000 adapters** for each of six vision dataset-backbone pairs and **10,000 adapters** for each of 14 language datasets. With these adapters, we propose <a href="/blog/stage/">STAGE</a>, a Flow Matching based method that generates a LoRA adapter from a few examples.
 
 {% include proj-carousel.html slides=page.car_stage %}
 
