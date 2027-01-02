@@ -92,7 +92,7 @@ With eleven methods under the same setting, we have three findings.
     - **In reinforcement learning**, a small error in the generated weights changes the actions the agent takes, and these wrong actions add up over an episode, resulting in a low total reward.
     - **In LoRA adaptation**, adapters are easier to generate than full model parameters, but they become harder to generate as the number of LoRA tasks grows.
 - **Finding 2. LoRA generation needs a tailored objective function.** LoRAGen trains the generator to match the direction and the strength of the full weight update Δ<b><i>W</i></b> = <b><i>BA</i></b>. This is more effective than minimizing the difference between generated and target LoRA adapters on <b><i>A</i></b> and <b><i>B</i></b> separately.
-- **Finding 3. The larger the target model size, the larger the performance gap.** We found that on SST-2, TINA reaches 81.35 against 81.77 for the trained model on a Transformer with 0.79M parameters, but 64.18 against 84.40 on BERT-tiny with 3.2M parameters.
+- **Finding 3. The larger the target model size, the larger the performance gap.** On SST-2, TINA reaches 81.35 and 64.18 against 81.77 and 84.40 for the trained models, on a Transformer with 0.79M parameters and BERT-tiny with 3.2M parameters.
 
 These findings point to three directions for future work.
 
