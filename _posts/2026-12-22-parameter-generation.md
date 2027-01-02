@@ -83,17 +83,22 @@ Recently, a number of impactful and pioneering works on parameter generation hav
 
 {% include proj-carousel.html slides=page.car_paragen %}
 
-With eleven methods under the same setting, we have three insights.
+With eleven methods under the same setting, we have three findings.
 
-- **Insight 1. The gap depends on the task.** On text classification, the best generator reaches 70.03 against 71.30 for trained models. On image segmentation it is 45.87 against 69.79, and on reinforcement learning most generators get negative scores. A small error in the parameters is enough to break pixel-level predictions or action selection.
-- **Insight 2. The training objective matters for LoRA.** Reconstructing the full adaptation matrix is more effective than reconstructing the matrices A and B separately.
-- **Insight 3. The gap grows with the target model.** Performance gaps increase as target models grow larger. The structure of the model also matters. SANE reaches 78.12 on BERT-tiny and 11.72 on MobileNetV3, two models of similar size.
+- **Finding 1. Different domains show different gaps and different causes.**
+    - In image classification, diverse layer types and BatchNorm statistics make the weights harder to generate, and five methods drop to near-random accuracy on MobileNetV3.
+    - In text classification, the layer types are more uniform, and the generated weights are closer to the trained models.
+    - In image segmentation, a small error in the generated weights is amplified into pixel-wise errors, which leads to lower performance and larger variation in performance.
+    - In reinforcement learning, a small error in the generated weights changes the actions the agent takes, and these wrong actions add up over an episode, resulting in a low total reward.
+    - In LoRA adaptation, adapters are easier to generate than full model parameters, but they become harder to generate as the number of LoRA tasks grows.
+- **Finding 2. For LoRA, what the generator is trained to match makes a difference.** A LoRA update is the product of two matrices, A and B. Generators trained to match the product do better than generators trained to match A and B separately. Training with the downstream task loss also works well. With these objectives, LoRAGen reaches 78.27 on GSM8K against 77.98 for the trained adapter.
+- **Finding 3. The larger the target model, the larger the gap.** The type of layers in the model matters too. SANE reaches 78.12 on BERT-tiny and 11.72 on MobileNetV3, two models of similar size.
 
-These insights point to three directions for future work.
+These findings point to three directions for future work.
 
-- **Train with the task loss.** A generator trained only to reconstruct parameters does not see the drop in Insight 1. Training with the downstream task loss is one way to address it.
+- **Train with the task loss.** A generator trained only to reconstruct parameters does not see the drop in Finding 1. Training with the downstream task loss is one way to address it.
 - **Choose a better generation target.** For LoRA, the matrices A and B are not unique for the same weight update. Future methods could generate a representation of the update that removes this ambiguity.
-- **Model the structure of the target network.** Closing the gap in Insight 3 may require generators that model the layer structure of the target network.
+- **Model the structure of the target network.** Closing the gap in Finding 3 may require generators that model the layer structure of the target network.
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/paragen-bench/">Read more about ParaGen-Bench</a></div>
 
