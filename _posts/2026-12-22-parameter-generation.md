@@ -136,10 +136,13 @@ We have four findings.
 - **Finding 3. More diverse training tasks improve generalization.** On tasks built from eight DBpedia classes, both T2L and LoRAGen improve on unseen tasks as the training tasks cover more of the task space.
 - **Finding 4. Evaluation should consider task-condition following.** Generated adapters improve performance over the base model, but the adapters generated from different task conditions differ little from each other.
 
-These findings point to two directions for future work.
+These findings point to five directions for future work.
 
-- **Generalization to unseen tasks.** Future methods should improve generalization to unseen tasks to reach performance comparable to task-specific SFT.
-- **Evaluation beyond task performance.** LoRA generation methods should also be assessed on other dimensions, such as task-condition following.
+- **More diverse training tasks.** Scaling the number of training tasks is one way to improve generalization.
+- **Loss functions designed for LoRA generation.** One example is a distributional loss that learns a distribution over adapters for each task.
+- **Less shortcut learning.** The target adapters can be trained to make their updates less related to the behaviors shared across tasks.
+- **LLMs for understanding the parameter space.** The reasoning ability of LLMs could be used to read LoRA weights and explain what they encode.
+- **Encoders designed for LoRA.** An encoder for LoRA weights should be designed around the properties of LoRA, such as its low-rank structure.
 
 <div class="read-more"><a class="button is-rounded is-dark" href="/blog/lora-generation/">Read more about the analysis</a></div>
 
