@@ -39,7 +39,7 @@ car_analysis:
   - img: "/images/blog/lora-generation/density.png"
     caption: "Effect of training-task density on generalization. Generators are trained on increasing numbers of tasks defined by combinations of eight DBpedia classes and evaluated on 20 unseen tasks."
   - img: "/images/blog/lora-generation/condition.png"
-    caption: "Effect of conditioning inputs on unseen-task performance. Performance on 36 unseen SNI tasks under matched task descriptions, mismatched task descriptions, and random text."
+    caption: "<b>We generate an adapter from the <u>right task description (matched)</u>, the <u>description of another task (mismatched)</u>, or <u>random text</u>. The scores of T2L and DnD barely change, and stay close to the <u>average of all training adapters</u> (dashed line).</b>"
 ---
 
 <figure class="post-fig">
