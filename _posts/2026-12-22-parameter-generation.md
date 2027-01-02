@@ -35,7 +35,7 @@ car_stage:
     caption: "<b>Performance of generated adapters as the <u>LoRA bank grows</u>. (a) Image classification keeps improving up to 100K adapters. (b) Text generation improves most from 200 to 1K adapters.</b>"
 car_analysis:
   - img: "/images/blog/lora-generation/efficiency-task.png"
-    caption: "Task-level adaptation efficiency. (a) Total training FLOPs as the number of SNI tasks increases, normalized by the cost of training one task-specific LoRA per task with SFT. (b) Marginal FLOPs required to adapt to one new task after generator training."
+    caption: "<b>(a) The cost of <u>training one generator</u>, as a percentage of the cost of training a LoRA for every task with SFT. (b) After training, the FLOPs needed to <u>generate one adapter</u>, compared with the FLOPs needed to train one with SFT.</b>"
   - img: "/images/blog/lora-generation/density.png"
     caption: "Effect of training-task density on generalization. Generators are trained on increasing numbers of tasks defined by combinations of eight DBpedia classes and evaluated on 20 unseen tasks."
   - img: "/images/blog/lora-generation/condition.png"
